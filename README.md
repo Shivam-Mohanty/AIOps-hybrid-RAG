@@ -41,3 +41,10 @@ This system is designed as both a **production-grade SRE diagnostic tool** and t
 ```bash
 git clone [https://github.com/yourusername/aiops-adaptive-rag.git](https://github.com/yourusername/aiops-adaptive-rag.git)
 cd aiops-adaptive-rag
+
+📜 Academic Context & Acknowledgements
+This project extends the hybrid retrieval architecture presented by Dalali et al. in "Hybrid Retrieval Augmented Generation: Reliable and Accurate Question Answering" (IEEE GAST, 2026).
+
+While their baseline established the viability of CPU-friendly FAISS + BM25 + Cross-Encoder pipelines, this project addresses their explicit limitation of fixed fusion weights by introducing the dynamic, context-aware Adaptive Router specifically tuned for the AIOps domain.
+
+Developed as a dual-purpose engineering portfolio project and systems research initiative.
