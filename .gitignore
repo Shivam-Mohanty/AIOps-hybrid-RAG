@@ -1,0 +1,117 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables & API keys (Security)
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Type Checking & Linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Vector indices, model weights, and embedding caches
+*.faiss
+*.index
+*.pkl
+*.pickle
+models/
+hf_cache/
+cache/
+.cache/
+
+# Generated logs & Processed data
+*.log
+logs/
+*.tar.gz
+*.tgz
+*.tar
+*.gz
+*.zip
+*.7z
+*.rar
+data/processed/*
+!data/processed/.gitkeep
+data/raw/*.tar.gz
+data/raw/*.tgz
+data/raw/*.tar
+data/raw/*.gz
+data/raw/*.zip
+
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
