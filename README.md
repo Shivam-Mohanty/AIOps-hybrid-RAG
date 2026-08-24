@@ -5,7 +5,7 @@
 ![BM25](https://img.shields.io/badge/BM25-Lexical_Search-orange)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-black)
 
-## 📖 Overview
+##  Overview
 Standard Retrieval-Augmented Generation (RAG) systems relying exclusively on vector embeddings (like FAISS) systematically fail on exact-match queries—such as error codes (`ERR_K8S_503`), hex values (`0x80004005`), or UUIDs found in IT system logs. 
 
 This project implements an **AIOps Adaptive Hybrid RAG Pipeline**. Instead of using fixed fusion weights for dense and lexical search, it features a lightweight **Adaptive Query Router**. The router dynamically classifies incoming queries as either *Identifier-Heavy* or *Conceptual*, adjusting the retrieval fusion weights ($w_{lexical}$ vs. $w_{semantic}$) on the fly. 
