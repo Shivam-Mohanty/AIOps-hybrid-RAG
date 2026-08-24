@@ -1,4 +1,4 @@
-# 🔍 Adaptive Query-Type Routing in Hybrid RAG for AIOps
+#  Adaptive Query-Type Routing in Hybrid RAG for AIOps
 
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-green)
@@ -12,14 +12,14 @@ This project implements an **AIOps Adaptive Hybrid RAG Pipeline**. Instead of us
 
 This system is designed as both a **production-grade SRE diagnostic tool** and the foundation for an **academic systems research paper**.
 
-## ✨ Key Features
+##  Key Features
 * **Adaptive Query Routing:** Detects hex codes, error patterns, and UUIDs via Regex to dynamically adjust search weighting.
 * **Dual-Engine Retrieval:** Fuses Dense Vector Search (FAISS + `all-MiniLM-L6-v2`) with Lexical Search (BM25Okapi + custom tokenization).
 * **Cross-Encoder Reranking:** Uses `ms-marco-MiniLM-L-6-v2` to jointly score and rerank the top merged candidates for maximum precision.
 * **100% Local Execution:** Uses locally hosted SLMs (like `qwen2.5:3b` via Ollama) to guarantee zero data-leakage for sensitive company logs.
 * **Automated Log Chunking:** Preserves log-trace context with sliding-window boundaries.
 
-## 🧠 System Architecture
+##  System Architecture
 
 1. **Ingestion:** Raw system logs (e.g., Loghub, Kubernetes traces) are chunked and metadata-tagged with regex-extracted identifiers.
 2. **Routing:** User query is classified $\rightarrow$ `IDENTIFIER_HEAVY` (Boost BM25) or `CONCEPTUAL` (Boost FAISS).
@@ -28,21 +28,21 @@ This system is designed as both a **production-grade SRE diagnostic tool** and t
 5. **Reranking:** Cross-Encoder re-evaluates the top 15 chunks.
 6. **Generation:** Grounded context is passed to the LLM to generate the diagnostic answer.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 * **Language:** Python 3.11
 * **Retrieval & NLP:** `faiss-cpu`, `rank-bm25`, `sentence-transformers`
 * **Local Inference:** `ollama`
 * **Web UI / API:** Streamlit, FastAPI *(Upcoming Phase)*
 * **Evaluation:** Pytest, custom benchmarking scripts
 
-## 🚀 Installation & Setup
+##  Installation & Setup
 
 **1. Clone the repository:**
 ```bash
 git clone [https://github.com/yourusername/aiops-adaptive-rag.git](https://github.com/yourusername/aiops-adaptive-rag.git)
 cd aiops-adaptive-rag
 
-📜 Academic Context & Acknowledgements
+ Academic Context & Acknowledgements
 This project extends the hybrid retrieval architecture presented by Dalali et al. in "Hybrid Retrieval Augmented Generation: Reliable and Accurate Question Answering" (IEEE GAST, 2026).
 
 While their baseline established the viability of CPU-friendly FAISS + BM25 + Cross-Encoder pipelines, this project addresses their explicit limitation of fixed fusion weights by introducing the dynamic, context-aware Adaptive Router specifically tuned for the AIOps domain.
