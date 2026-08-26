@@ -1,14 +1,18 @@
 import pytest
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from main import app
+from src.pipeline import AIOpsRAGPipeline
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(temp_env):
     """
     TestClient fixture executing FastAPI lifespan events (startup & shutdown).
     """
+    raw_path, processed_path = temp_env
+    app.state.pipeline = AIOpsRAGPipeline.build_default(raw_path=raw_path, processed_path=processed_path)
     with TestClient(app) as test_client:
         yield test_client
 
@@ -25,11 +29,17 @@ def test_health_check(client):
     assert "version" in data
 
 
-def test_query_identifier_heavy(client):
+@patch("src.generator.DiagnosticGenerator.generate")
+def test_query_identifier_heavy(mock_generate, client):
     """
     Test POST /api/v1/query with identifier-heavy query.
     Verifies query_type is IDENTIFIER_HEAVY, weights are 0.8 / 0.2, and latency_ms is tracked.
     """
+    mock_generate.return_value = {
+        "answer": "Mocked diagnostic root cause",
+        "provider": "mocked",
+        "context_chunks_count": 3
+    }
     payload = {
         "query": "ERR_K8S_503 pod crashed in namespace default",
         "top_k_fusion": 10,
@@ -52,13 +62,20 @@ def test_query_identifier_heavy(client):
     assert len(data["reranked_chunks"]) > 0
     assert "diagnostic_output" in data
     assert "provider" in data
+    mock_generate.assert_called_once()
 
 
-def test_query_conceptual(client):
+@patch("src.generator.DiagnosticGenerator.generate")
+def test_query_conceptual(mock_generate, client):
     """
     Test POST /api/v1/query with conceptual query.
     Verifies query_type is CONCEPTUAL and weights are 0.2 / 0.8.
     """
+    mock_generate.return_value = {
+        "answer": "Mocked diagnostic root cause",
+        "provider": "mocked",
+        "context_chunks_count": 3
+    }
     payload = {
         "query": "High memory usage and CPU throttling causing latency spikes",
         "top_k_fusion": 10,
@@ -73,6 +90,7 @@ def test_query_conceptual(client):
     assert data["routing"]["w_dense"] == 0.8
     assert isinstance(data["latency_ms"], float)
     assert len(data["reranked_chunks"]) > 0
+    mock_generate.assert_called_once()
 
 
 def test_query_empty_validation_error(client):

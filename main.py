@@ -58,7 +58,8 @@ async def lifespan(app: FastAPI):
     Builds and initializes the AIOps Adaptive RAG Pipeline at startup.
     """
     print("[FastAPI] Initializing AIOps Adaptive RAG Pipeline...")
-    app.state.pipeline = AIOpsRAGPipeline.build_default()
+    if getattr(app.state, "pipeline", None) is None:
+        app.state.pipeline = AIOpsRAGPipeline.build_default()
     print("[FastAPI] Pipeline initialized and ready.")
     yield
     print("[FastAPI] Shutting down server.")
