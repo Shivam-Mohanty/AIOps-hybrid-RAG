@@ -6,10 +6,9 @@ from src.dense_retriever import DenseRetriever
 from src.lexical_retriever import LexicalRetriever
 from src.hybrid_retriever import HybridRetriever
 from src.router import AdaptiveQueryRouter
-from src.fusion import AdaptiveFusionEngine
+from src.pipeline import AIOpsRAGPipeline, AdaptiveFusionEngine
 from src.reranker import CrossEncoderReranker
 from src.generator import DiagnosticGenerator
-from src.pipeline import AIOpsRAGPipeline
 
 @pytest.fixture
 def temp_env():

@@ -7,3 +7,4 @@ uvicorn
 streamlit
 requests
 pytest
+httpx
