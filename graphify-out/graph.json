@@ -10,37 +10,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "denseretriever",
       "source_file": "src/dense_retriever.py",
       "source_location": "L6"
-    },
-    {
-      "id": "src_hybrid_retriever_hybridretriever",
-      "label": "HybridRetriever",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "hybridretriever",
-      "source_file": "src/hybrid_retriever.py",
-      "source_location": "L7"
-    },
-    {
-      "id": "src_ingest_logingestor",
-      "label": "LogIngestor",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "logingestor",
-      "source_file": "src/ingest.py",
-      "source_location": "L7"
     },
     {
       "id": "src_lexical_retriever_lexicalretriever",
@@ -49,11 +23,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "lexicalretriever",
       "source_file": "src/lexical_retriever.py",
       "source_location": "L5"
+    },
+    {
+      "id": "src_ingest_logingestor",
+      "label": "LogIngestor",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "logingestor",
+      "source_file": "src/ingest.py",
+      "source_location": "L7"
     },
     {
       "id": "src_reranker_crossencoderreranker",
@@ -62,7 +49,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": "crossencoderreranker",
       "source_file": "src/reranker.py",
@@ -160,13 +147,26 @@
       "source_location": "L17"
     },
     {
+      "id": "src_hybrid_retriever_hybridretriever",
+      "label": "HybridRetriever",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "HybridRetriever",
+      "file_type": "code",
+      "norm_label": "hybridretriever",
+      "source_file": "src/hybrid_retriever.py",
+      "source_location": "L7"
+    },
+    {
       "id": "src_pipeline_adaptivefusionengine",
       "label": "AdaptiveFusionEngine",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": "adaptivefusionengine",
       "source_file": "src/pipeline.py",
@@ -179,7 +179,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": "adaptivequeryrouter",
       "source_file": "src/router.py",
@@ -199,16 +199,52 @@
       "source_location": "L33"
     },
     {
+      "id": "src_dense_retriever_denseretriever_build_index",
+      "label": ".build_index()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": ".build_index()",
+      "source_file": "src/dense_retriever.py",
+      "source_location": "L13"
+    },
+    {
       "id": "src_dense_retriever_denseretriever_init",
       "label": ".__init__()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/dense_retriever.py",
       "source_location": "L7"
+    },
+    {
+      "id": "src_dense_retriever_denseretriever_search",
+      "label": ".search()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": ".search()",
+      "source_file": "src/dense_retriever.py",
+      "source_location": "L28"
+    },
+    {
+      "id": "src_fusion_min_max_scale",
+      "label": "min_max_scale()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": "min_max_scale()",
+      "source_file": "src/fusion.py",
+      "source_location": "L4"
     },
     {
       "id": "src_hybrid_retriever_hybridretriever_init",
@@ -216,47 +252,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/hybrid_retriever.py",
       "source_location": "L8"
     },
     {
-      "id": "src_ingest_logingestor_create_mock_logs",
-      "label": "._create_mock_logs()",
+      "id": "src_hybrid_retriever_hybridretriever_search",
+      "label": ".search()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
-      "norm_label": "._create_mock_logs()",
-      "source_file": "src/ingest.py",
-      "source_location": "L18"
+      "norm_label": ".search()",
+      "source_file": "src/hybrid_retriever.py",
+      "source_location": "L12"
     },
     {
-      "id": "src_ingest_logingestor_init",
-      "label": ".__init__()",
+      "id": "src_lexical_retriever_lexicalretriever_build_index",
+      "label": ".build_index()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
-      "norm_label": ".__init__()",
-      "source_file": "src/ingest.py",
-      "source_location": "L8"
-    },
-    {
-      "id": "src_ingest_logingestor_process",
-      "label": ".process()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": ".process()",
-      "source_file": "src/ingest.py",
-      "source_location": "L28"
+      "norm_label": ".build_index()",
+      "source_file": "src/lexical_retriever.py",
+      "source_location": "L14"
     },
     {
       "id": "src_lexical_retriever_lexicalretriever_init",
@@ -264,11 +288,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/lexical_retriever.py",
       "source_location": "L6"
+    },
+    {
+      "id": "src_lexical_retriever_lexicalretriever_search",
+      "label": ".search()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": ".search()",
+      "source_file": "src/lexical_retriever.py",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_lexical_retriever_lexicalretriever_tokenize",
+      "label": "._tokenize()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": "._tokenize()",
+      "source_file": "src/lexical_retriever.py",
+      "source_location": "L10"
     },
     {
       "id": "tests_test_phase2_temp_env",
@@ -276,23 +324,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "temp_env()",
       "source_file": "tests/test_phase2.py",
       "source_location": "L11"
-    },
-    {
-      "id": "tests_test_phase2_test_log_ingestor",
-      "label": "test_log_ingestor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "test_log_ingestor()",
-      "source_file": "tests/test_phase2.py",
-      "source_location": "L27"
     },
     {
       "id": "tests_test_phase2_test_retrieval",
@@ -300,35 +336,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "test_retrieval()",
       "source_file": "tests/test_phase2.py",
       "source_location": "L52"
-    },
-    {
-      "id": "tests_test_phase3_test_adaptive_fusion",
-      "label": "test_adaptive_fusion()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "test_adaptive_fusion()",
-      "source_file": "tests/test_phase3.py",
-      "source_location": "L50"
-    },
-    {
-      "id": "tests_test_phase3_test_generator",
-      "label": "test_generator()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "test_generator()",
-      "source_file": "tests/test_phase3.py",
-      "source_location": "L86"
     },
     {
       "id": "src_download_logs_download_and_extract",
@@ -343,12 +355,48 @@
       "source_location": "L10"
     },
     {
+      "id": "src_ingest_logingestor_create_mock_logs",
+      "label": "._create_mock_logs()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "._create_mock_logs()",
+      "source_file": "src/ingest.py",
+      "source_location": "L18"
+    },
+    {
+      "id": "src_ingest_logingestor_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "src/ingest.py",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_ingest_logingestor_process",
+      "label": ".process()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": ".process()",
+      "source_file": "src/ingest.py",
+      "source_location": "L28"
+    },
+    {
       "id": "src_reranker_crossencoderreranker_init",
       "label": ".__init__()",
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/reranker.py",
@@ -360,7 +408,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": ".model()",
       "source_file": "src/reranker.py",
@@ -372,11 +420,47 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": ".rerank()",
       "source_file": "src/reranker.py",
       "source_location": "L18"
+    },
+    {
+      "id": "tests_test_phase2_test_log_ingestor",
+      "label": "test_log_ingestor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "test_log_ingestor()",
+      "source_file": "tests/test_phase2.py",
+      "source_location": "L27"
+    },
+    {
+      "id": "tests_test_phase3_temp_env",
+      "label": "temp_env()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "temp_env()",
+      "source_file": "tests/test_phase3.py",
+      "source_location": "L14"
+    },
+    {
+      "id": "tests_test_phase3_test_generator",
+      "label": "test_generator()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "test_generator()",
+      "source_file": "tests/test_phase3.py",
+      "source_location": "L86"
     },
     {
       "id": "tests_test_phase3_test_reranker",
@@ -384,7 +468,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": "test_reranker()",
       "source_file": "tests/test_phase3.py",
@@ -463,18 +547,6 @@
       "source_location": "L46"
     },
     {
-      "id": "tests_test_phase3_temp_env",
-      "label": "temp_env()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "temp_env",
-      "file_type": "code",
-      "norm_label": "temp_env()",
-      "source_file": "tests/test_phase3.py",
-      "source_location": "L14"
-    },
-    {
       "id": "main_health_check",
       "label": "health_check()",
       "_callable": true,
@@ -484,7 +556,19 @@
       "file_type": "code",
       "norm_label": "health_check()",
       "source_file": "main.py",
-      "source_location": "L86"
+      "source_location": "L87"
+    },
+    {
+      "id": "main_lifespan",
+      "label": "lifespan()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "lifespan()",
+      "source_file": "main.py",
+      "source_location": "L55"
     },
     {
       "id": "main_process_query",
@@ -496,7 +580,7 @@
       "file_type": "code",
       "norm_label": "process_query()",
       "source_file": "main.py",
-      "source_location": "L99"
+      "source_location": "L100"
     },
     {
       "id": "main_reingest_logs",
@@ -508,67 +592,7 @@
       "file_type": "code",
       "norm_label": "reingest_logs()",
       "source_file": "main.py",
-      "source_location": "L163"
-    },
-    {
-      "id": "tests_test_phase4_client",
-      "label": "client()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "client()",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L8"
-    },
-    {
-      "id": "tests_test_phase4_test_health_check",
-      "label": "test_health_check()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "test_health_check()",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L16"
-    },
-    {
-      "id": "tests_test_phase4_test_query_conceptual",
-      "label": "test_query_conceptual()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "test_query_conceptual()",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L57"
-    },
-    {
-      "id": "tests_test_phase4_test_query_empty_validation_error",
-      "label": "test_query_empty_validation_error()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "test_query_empty_validation_error()",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L78"
-    },
-    {
-      "id": "tests_test_phase4_test_query_identifier_heavy",
-      "label": "test_query_identifier_heavy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "test_query_identifier_heavy()",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L28"
+      "source_location": "L164"
     },
     {
       "id": "src_pipeline_adaptivefusionengine_init",
@@ -576,7 +600,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/pipeline.py",
@@ -588,7 +612,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".search()",
       "source_file": "src/pipeline.py",
@@ -600,7 +624,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/pipeline.py",
@@ -612,7 +636,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".run()",
       "source_file": "src/pipeline.py",
@@ -624,7 +648,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".classify()",
       "source_file": "src/router.py",
@@ -636,11 +660,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/router.py",
       "source_location": "L10"
+    },
+    {
+      "id": "tests_test_phase3_test_adaptive_fusion",
+      "label": "test_adaptive_fusion()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "HybridRetriever",
+      "file_type": "code",
+      "norm_label": "test_adaptive_fusion()",
+      "source_file": "tests/test_phase3.py",
+      "source_location": "L50"
     },
     {
       "id": "tests_test_phase3_test_router",
@@ -648,7 +684,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": "test_router()",
       "source_file": "tests/test_phase3.py",
@@ -665,18 +701,6 @@
       "norm_label": "load_inmemory_pipeline()",
       "source_file": "app.py",
       "source_location": "L66"
-    },
-    {
-      "id": "main_lifespan",
-      "label": "lifespan()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "AIOpsRAGPipeline",
-      "file_type": "code",
-      "norm_label": "lifespan()",
-      "source_file": "main.py",
-      "source_location": "L55"
     },
     {
       "id": "src_pipeline_aiopsragpipeline_build_default",
@@ -703,88 +727,88 @@
       "source_location": "L99"
     },
     {
-      "id": "src_fusion_min_max_scale",
-      "label": "min_max_scale()",
+      "id": "tests_test_phase4_client",
+      "label": "client()",
       "_callable": true,
       "_origin": "ast",
-      "community": 5,
-      "community_name": "min_max_scale",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
       "file_type": "code",
-      "norm_label": "min_max_scale()",
-      "source_file": "src/fusion.py",
-      "source_location": "L4"
-    },
-    {
-      "id": "src_hybrid_retriever_hybridretriever_search",
-      "label": ".search()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "min_max_scale",
-      "file_type": "code",
-      "norm_label": ".search()",
-      "source_file": "src/hybrid_retriever.py",
-      "source_location": "L12"
-    },
-    {
-      "id": "src_lexical_retriever_lexicalretriever_build_index",
-      "label": ".build_index()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": ".build_index",
-      "file_type": "code",
-      "norm_label": ".build_index()",
-      "source_file": "src/lexical_retriever.py",
-      "source_location": "L14"
-    },
-    {
-      "id": "src_lexical_retriever_lexicalretriever_search",
-      "label": ".search()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": ".build_index",
-      "file_type": "code",
-      "norm_label": ".search()",
-      "source_file": "src/lexical_retriever.py",
-      "source_location": "L23"
-    },
-    {
-      "id": "src_lexical_retriever_lexicalretriever_tokenize",
-      "label": "._tokenize()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": ".build_index",
-      "file_type": "code",
-      "norm_label": "._tokenize()",
-      "source_file": "src/lexical_retriever.py",
+      "norm_label": "client()",
+      "source_file": "tests/test_phase4.py",
       "source_location": "L10"
     },
     {
-      "id": "src_dense_retriever_denseretriever_build_index",
-      "label": ".build_index()",
+      "id": "tests_test_phase4_test_health_check",
+      "label": "test_health_check()",
       "_callable": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": ".build_index",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
       "file_type": "code",
-      "norm_label": ".build_index()",
-      "source_file": "src/dense_retriever.py",
-      "source_location": "L13"
+      "norm_label": "test_health_check()",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L20"
     },
     {
-      "id": "src_dense_retriever_denseretriever_search",
-      "label": ".search()",
+      "id": "tests_test_phase4_test_query_conceptual",
+      "label": "test_query_conceptual()",
       "_callable": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": ".build_index",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
       "file_type": "code",
-      "norm_label": ".search()",
-      "source_file": "src/dense_retriever.py",
-      "source_location": "L28"
+      "norm_label": "test_query_conceptual()",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L69"
+    },
+    {
+      "id": "tests_test_phase4_test_query_empty_validation_error",
+      "label": "test_query_empty_validation_error()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "test_query_empty_validation_error()",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L96"
+    },
+    {
+      "id": "tests_test_phase4_test_query_identifier_heavy",
+      "label": "test_query_identifier_heavy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "test_query_identifier_heavy()",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L33"
+    },
+    {
+      "id": "tests_conftest_mock_env_vars",
+      "label": "mock_env_vars()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "conftest.py",
+      "file_type": "code",
+      "norm_label": "mock_env_vars()",
+      "source_file": "tests/conftest.py",
+      "source_location": "L6"
+    },
+    {
+      "id": "tests_conftest_temp_env",
+      "label": "temp_env()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "conftest.py",
+      "file_type": "code",
+      "norm_label": "temp_env()",
+      "source_file": "tests/conftest.py",
+      "source_location": "L10"
     },
     {
       "id": "plan",
@@ -1039,25 +1063,47 @@
       "source_location": "L29"
     },
     {
+      "id": "ndarray",
+      "label": "ndarray",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": "ndarray",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "src_dense_retriever",
       "label": "dense_retriever.py",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "dense_retriever.py",
       "source_file": "src/dense_retriever.py",
       "source_location": "L1"
     },
     {
-      "id": "src_generator",
-      "label": "generator.py",
+      "id": "src_dense_retriever_py_any",
+      "label": "Any",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
-      "norm_label": "generator.py",
-      "source_file": "src/generator.py",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_fusion",
+      "label": "fusion.py",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "LexicalRetriever",
+      "file_type": "code",
+      "norm_label": "fusion.py",
+      "source_file": "src/fusion.py",
       "source_location": "L1"
     },
     {
@@ -1065,29 +1111,18 @@
       "label": "hybrid_retriever.py",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "hybrid_retriever.py",
       "source_file": "src/hybrid_retriever.py",
       "source_location": "L1"
     },
     {
-      "id": "src_ingest",
-      "label": "ingest.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "ingest.py",
-      "source_file": "src/ingest.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ingest_py_any",
+      "id": "src_hybrid_retriever_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
@@ -1098,51 +1133,29 @@
       "label": "lexical_retriever.py",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "lexical_retriever.py",
       "source_file": "src/lexical_retriever.py",
       "source_location": "L1"
     },
     {
-      "id": "src_pipeline",
-      "label": "pipeline.py",
+      "id": "src_lexical_retriever_py_any",
+      "label": "Any",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
-      "norm_label": "pipeline.py",
-      "source_file": "src/pipeline.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_reranker",
-      "label": "reranker.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "reranker.py",
-      "source_file": "src/reranker.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_router",
-      "label": "router.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "router.py",
-      "source_file": "src/router.py",
-      "source_location": "L1"
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "tests_test_phase2",
       "label": "test_phase2.py",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "test_phase2.py",
       "source_file": "tests/test_phase2.py",
@@ -1153,22 +1166,11 @@
       "label": "fixture",
       "_origin": "ast",
       "community": 1,
-      "community_name": "test_phase3.py",
+      "community_name": "LexicalRetriever",
       "file_type": "code",
       "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "tests_test_phase3",
-      "label": "test_phase3.py",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "test_phase3.py",
-      "file_type": "code",
-      "norm_label": "test_phase3.py",
-      "source_file": "tests/test_phase3.py",
-      "source_location": "L1"
     },
     {
       "id": "src_download_logs",
@@ -1186,20 +1188,75 @@
       "label": "CrossEncoder",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": "crossencoder",
       "source_file": "",
       "source_location": ""
     },
     {
+      "id": "src_ingest",
+      "label": "ingest.py",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "ingest.py",
+      "source_file": "src/ingest.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ingest_py_any",
+      "label": "Any",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_reranker",
+      "label": "reranker.py",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "reranker.py",
+      "source_file": "src/reranker.py",
+      "source_location": "L1"
+    },
+    {
       "id": "src_reranker_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "code",
       "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "tests_test_phase3",
+      "label": "test_phase3.py",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "test_phase3.py",
+      "source_file": "tests/test_phase3.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_test_phase3_py_fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "test_phase3.py",
+      "file_type": "code",
+      "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
     },
@@ -1208,7 +1265,7 @@
       "label": "Reranks a list of candidate chunks. Args: query: The user query string.\u2026",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "rationale",
       "norm_label": "reranks a list of candidate chunks. args: query: the user query string....",
       "source_file": "src/reranker.py",
@@ -1219,11 +1276,22 @@
       "label": "Reranks initial fused candidate log chunks using a Cross-Encoder model.",
       "_origin": "ast",
       "community": 12,
-      "community_name": "CrossEncoderReranker",
+      "community_name": "test_phase3.py",
       "file_type": "rationale",
       "norm_label": "reranks initial fused candidate log chunks using a cross-encoder model.",
       "source_file": "src/reranker.py",
       "source_location": "L5"
+    },
+    {
+      "id": "src_generator",
+      "label": "generator.py",
+      "_origin": "ast",
+      "community": 13,
+      "community_name": "DiagnosticGenerator",
+      "file_type": "code",
+      "norm_label": "generator.py",
+      "source_file": "src/generator.py",
+      "source_location": "L1"
     },
     {
       "id": "src_generator_py_any",
@@ -1248,17 +1316,6 @@
       "source_location": "L6"
     },
     {
-      "id": "tests_test_phase3_py_fixture",
-      "label": "fixture",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "temp_env",
-      "file_type": "code",
-      "norm_label": "fixture",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "basemodel",
       "label": "BaseModel",
       "_origin": "ast",
@@ -1266,6 +1323,17 @@
       "community_name": "main.py",
       "file_type": "code",
       "norm_label": "basemodel",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "main.py",
+      "file_type": "code",
+      "norm_label": "fastapi",
       "source_file": "",
       "source_location": ""
     },
@@ -1303,7 +1371,7 @@
       "source_location": ""
     },
     {
-      "id": "main_rationale_100",
+      "id": "main_rationale_101",
       "label": "Main diagnostic query processing endpoint. Executes adaptive query\u2026",
       "_origin": "ast",
       "community": 15,
@@ -1311,10 +1379,10 @@
       "file_type": "rationale",
       "norm_label": "main diagnostic query processing endpoint. executes adaptive query...",
       "source_file": "main.py",
-      "source_location": "L100"
+      "source_location": "L101"
     },
     {
-      "id": "main_rationale_167",
+      "id": "main_rationale_168",
       "label": "Re-ingests log files and rebuilds the FAISS & BM25 indices.",
       "_origin": "ast",
       "community": 15,
@@ -1322,10 +1390,21 @@
       "file_type": "rationale",
       "norm_label": "re-ingests log files and rebuilds the faiss & bm25 indices.",
       "source_file": "main.py",
-      "source_location": "L167"
+      "source_location": "L168"
     },
     {
-      "id": "main_rationale_87",
+      "id": "main_rationale_56",
+      "label": "Application lifespan manager. Builds and initializes the AIOps Adaptive RAG\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "main.py",
+      "file_type": "rationale",
+      "norm_label": "application lifespan manager. builds and initializes the aiops adaptive rag...",
+      "source_file": "main.py",
+      "source_location": "L56"
+    },
+    {
+      "id": "main_rationale_88",
       "label": "Health check endpoint.",
       "_origin": "ast",
       "community": 15,
@@ -1333,102 +1412,36 @@
       "file_type": "rationale",
       "norm_label": "health check endpoint.",
       "source_file": "main.py",
-      "source_location": "L87"
-    },
-    {
-      "id": "tests_test_phase4",
-      "label": "test_phase4.py",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "test_phase4.py",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "tests_test_phase4_py_fixture",
-      "label": "fixture",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "code",
-      "norm_label": "fixture",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "tests_test_phase4_rationale_17",
-      "label": "Test GET /health returns 200 OK and pipeline readiness status.",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "rationale",
-      "norm_label": "test get /health returns 200 ok and pipeline readiness status.",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L17"
-    },
-    {
-      "id": "tests_test_phase4_rationale_29",
-      "label": "Test POST /api/v1/query with identifier-heavy query. Verifies query_type is\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "rationale",
-      "norm_label": "test post /api/v1/query with identifier-heavy query. verifies query_type is...",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L29"
-    },
-    {
-      "id": "tests_test_phase4_rationale_58",
-      "label": "Test POST /api/v1/query with conceptual query. Verifies query_type is\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "rationale",
-      "norm_label": "test post /api/v1/query with conceptual query. verifies query_type is...",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L58"
-    },
-    {
-      "id": "tests_test_phase4_rationale_79",
-      "label": "Test POST /api/v1/query with an empty query triggers Pydantic min_length\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "rationale",
-      "norm_label": "test post /api/v1/query with an empty query triggers pydantic min_length...",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L79"
-    },
-    {
-      "id": "tests_test_phase4_rationale_9",
-      "label": "TestClient fixture executing FastAPI lifespan events (startup & shutdown).",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "test_phase4.py",
-      "file_type": "rationale",
-      "norm_label": "testclient fixture executing fastapi lifespan events (startup & shutdown).",
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L9"
+      "source_location": "L88"
     },
     {
       "id": "src_pipeline_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
       "source_location": ""
     },
     {
+      "id": "src_router",
+      "label": "router.py",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "HybridRetriever",
+      "file_type": "code",
+      "norm_label": "router.py",
+      "source_file": "src/router.py",
+      "source_location": "L1"
+    },
+    {
       "id": "src_router_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
@@ -1439,7 +1452,7 @@
       "label": "Combines the AdaptiveQueryRouter with the HybridRetriever to dynamically adjust\u2026",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "rationale",
       "norm_label": "combines the adaptivequeryrouter with the hybridretriever to dynamically adjust...",
       "source_file": "src/pipeline.py",
@@ -1450,7 +1463,7 @@
       "label": "Executes the full pipeline for a given user query.",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "rationale",
       "norm_label": "executes the full pipeline for a given user query.",
       "source_file": "src/pipeline.py",
@@ -1461,7 +1474,7 @@
       "label": "Classifies query into IDENTIFIER_HEAVY or CONCEPTUAL. Returns: Dict containing\u2026",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "rationale",
       "norm_label": "classifies query into identifier_heavy or conceptual. returns: dict containing...",
       "source_file": "src/router.py",
@@ -1472,7 +1485,7 @@
       "label": "Adaptive Query Router for AIOps Log Diagnosis. Inspects queries for exact\u2026",
       "_origin": "ast",
       "community": 18,
-      "community_name": "AdaptiveQueryRouter",
+      "community_name": "HybridRetriever",
       "file_type": "rationale",
       "norm_label": "adaptive query router for aiops log diagnosis. inspects queries for exact...",
       "source_file": "src/router.py",
@@ -1501,13 +1514,57 @@
       "source_location": ""
     },
     {
-      "id": "fastapi",
-      "label": "FastAPI",
+      "id": "patch",
+      "label": "patch",
       "_origin": "ast",
       "community": 2,
       "community_name": "AIOpsRAGPipeline",
       "file_type": "code",
-      "norm_label": "fastapi",
+      "norm_label": "patch",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "scratch_test",
+      "label": "scratch_test.py",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "scratch_test.py",
+      "source_file": "scratch_test.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_pipeline",
+      "label": "pipeline.py",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "pipeline.py",
+      "source_file": "src/pipeline.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_test_phase4",
+      "label": "test_phase4.py",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "test_phase4.py",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_test_phase4_py_fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "code",
+      "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
     },
@@ -1521,17 +1578,6 @@
       "norm_label": "cached loader for in-memory pipeline instance. uses @st.cache_resource to...",
       "source_file": "app.py",
       "source_location": "L67"
-    },
-    {
-      "id": "main_rationale_56",
-      "label": "Application lifespan manager. Builds and initializes the AIOps Adaptive RAG\u2026",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "AIOpsRAGPipeline",
-      "file_type": "rationale",
-      "norm_label": "application lifespan manager. builds and initializes the aiops adaptive rag...",
-      "source_file": "main.py",
-      "source_location": "L56"
     },
     {
       "id": "src_pipeline_rationale_34",
@@ -1554,6 +1600,61 @@
       "norm_label": "factory method to instantiate and index the full pipeline with default...",
       "source_file": "src/pipeline.py",
       "source_location": "L61"
+    },
+    {
+      "id": "tests_test_phase4_rationale_11",
+      "label": "TestClient fixture executing FastAPI lifespan events (startup & shutdown).",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "rationale",
+      "norm_label": "testclient fixture executing fastapi lifespan events (startup & shutdown).",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L11"
+    },
+    {
+      "id": "tests_test_phase4_rationale_21",
+      "label": "Test GET /health returns 200 OK and pipeline readiness status.",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "rationale",
+      "norm_label": "test get /health returns 200 ok and pipeline readiness status.",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L21"
+    },
+    {
+      "id": "tests_test_phase4_rationale_34",
+      "label": "Test POST /api/v1/query with identifier-heavy query. Verifies query_type is\u2026",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "rationale",
+      "norm_label": "test post /api/v1/query with identifier-heavy query. verifies query_type is...",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L34"
+    },
+    {
+      "id": "tests_test_phase4_rationale_70",
+      "label": "Test POST /api/v1/query with conceptual query. Verifies query_type is\u2026",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "rationale",
+      "norm_label": "test post /api/v1/query with conceptual query. verifies query_type is...",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L70"
+    },
+    {
+      "id": "tests_test_phase4_rationale_97",
+      "label": "Test POST /api/v1/query with an empty query triggers Pydantic min_length\u2026",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "AIOpsRAGPipeline",
+      "file_type": "rationale",
+      "norm_label": "test post /api/v1/query with an empty query triggers pydantic min_length...",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L97"
     },
     {
       "id": "readme",
@@ -1736,57 +1837,108 @@
       "source_location": "L33"
     },
     {
-      "id": "ndarray",
-      "label": "ndarray",
+      "id": "test_stabilization",
+      "label": "TEST_STABILIZATION.md",
       "_origin": "ast",
       "community": 5,
-      "community_name": "min_max_scale",
-      "file_type": "code",
-      "norm_label": "ndarray",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "src_fusion",
-      "label": "fusion.py",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "min_max_scale",
-      "file_type": "code",
-      "norm_label": "fusion.py",
-      "source_file": "src/fusion.py",
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "test_stabilization.md",
+      "source_file": "TEST_STABILIZATION.md",
       "source_location": "L1"
     },
     {
-      "id": "src_hybrid_retriever_py_any",
-      "label": "Any",
+      "id": "test_stabilization_objective",
+      "label": "Objective",
       "_origin": "ast",
       "community": 5,
-      "community_name": "min_max_scale",
-      "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "objective",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L4"
     },
     {
-      "id": "src_lexical_retriever_py_any",
-      "label": "Any",
+      "id": "test_stabilization_step_1_pytest_path_configuration",
+      "label": "Step 1: Pytest Path Configuration",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "step 1: pytest path configuration",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "test_stabilization_step_2_deterministic_environment_variables",
+      "label": "Step 2: Deterministic Environment Variables",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "step 2: deterministic environment variables",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L16"
+    },
+    {
+      "id": "test_stabilization_step_3_llm_mocking_integration",
+      "label": "Step 3: LLM Mocking Integration",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "step 3: llm mocking integration",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L23"
+    },
+    {
+      "id": "test_stabilization_step_4_verification",
+      "label": "Step 4: Verification",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "step 4: verification",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L31"
+    },
+    {
+      "id": "test_stabilization_test_suite_stabilization_plan",
+      "label": "Test Suite Stabilization Plan",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "Test Suite Stabilization Plan",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "test suite stabilization plan",
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L2"
+    },
+    {
+      "id": "tests_conftest",
+      "label": "conftest.py",
       "_origin": "ast",
       "community": 6,
-      "community_name": ".build_index",
+      "community_name": "conftest.py",
       "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "conftest.py",
+      "source_file": "tests/conftest.py",
+      "source_location": "L1"
     },
     {
-      "id": "src_dense_retriever_py_any",
-      "label": "Any",
+      "id": "tests_conftest_py_fixture",
+      "label": "fixture",
       "_origin": "ast",
-      "community": 7,
-      "community_name": ".build_index",
+      "community": 6,
+      "community_name": "conftest.py",
       "file_type": "code",
-      "norm_label": "any",
+      "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
     },
@@ -1869,7 +2021,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L91",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -1881,7 +2033,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -1893,7 +2045,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L135",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -1905,7 +2057,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -1917,7 +2069,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L151",
+      "source_location": "L152",
       "weight": 1.0
     },
     {
@@ -1929,7 +2081,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L171",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -1941,7 +2093,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "main.py",
-      "source_location": "L173",
+      "source_location": "L174",
       "weight": 1.0
     },
     {
@@ -2353,6 +2505,18 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_phase4_client",
+      "target": "src_pipeline_aiopsragpipeline_build_default",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
       "source": "app_load_inmemory_pipeline",
       "target": "cache_resource",
       "relation": "references",
@@ -2373,7 +2537,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "main.py",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -2385,7 +2549,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "main.py",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -2397,7 +2561,31 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "main.py",
-      "source_location": "L162",
+      "source_location": "L163",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_conftest_mock_env_vars",
+      "target": "tests_conftest_py_fixture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/conftest.py",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_conftest_temp_env",
+      "target": "tests_conftest_py_fixture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/conftest.py",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -2433,7 +2621,31 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "tests/test_phase4.py",
-      "source_location": "L7",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_test_query_conceptual",
+      "target": "patch",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_test_query_identifier_heavy",
+      "target": "patch",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -2614,6 +2826,18 @@
       "context": "import",
       "source_file": "main.py",
       "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_test",
+      "target": "src_pipeline_aiopsragpipeline",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scratch_test.py",
+      "source_location": "L1",
       "weight": 1.0
     },
     {
@@ -2893,6 +3117,18 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_phase4",
+      "target": "src_pipeline_aiopsragpipeline",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
       "source": "app",
       "target": "src_pipeline",
       "relation": "imports_from",
@@ -2926,6 +3162,18 @@
       "context": "import",
       "source_file": "main.py",
       "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "scratch_test",
+      "target": "src_pipeline",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scratch_test.py",
+      "source_location": "L1",
       "weight": 1.0
     },
     {
@@ -3201,7 +3449,19 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "tests/test_phase4.py",
-      "source_location": "L4",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4",
+      "target": "src_pipeline",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -3225,7 +3485,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "main.py",
-      "source_location": "L99",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -3371,6 +3631,17 @@
     },
     {
       "source": "main",
+      "target": "main_process_query",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "main.py",
+      "source_location": "L100",
+      "weight": 1.0
+    },
+    {
+      "source": "main",
       "target": "main_queryrequest",
       "relation": "contains",
       "_origin": "ast",
@@ -3388,7 +3659,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "main.py",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -3465,18 +3736,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "main.py",
-      "source_location": "L86",
-      "weight": 1.0
-    },
-    {
-      "source": "main",
-      "target": "main_process_query",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "main.py",
-      "source_location": "L99",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -3964,6 +4224,94 @@
       "weight": 1.0
     },
     {
+      "source": "test_stabilization",
+      "target": "test_stabilization_test_suite_stabilization_plan",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "test_stabilization_test_suite_stabilization_plan",
+      "target": "test_stabilization_step_2_deterministic_environment_variables",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "test_stabilization_test_suite_stabilization_plan",
+      "target": "test_stabilization_step_3_llm_mocking_integration",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "test_stabilization_test_suite_stabilization_plan",
+      "target": "test_stabilization_step_4_verification",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "test_stabilization_test_suite_stabilization_plan",
+      "target": "test_stabilization_objective",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "test_stabilization_test_suite_stabilization_plan",
+      "target": "test_stabilization_step_1_pytest_path_configuration",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "TEST_STABILIZATION.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_conftest",
+      "target": "tests_conftest_temp_env",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/conftest.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_conftest",
+      "target": "tests_conftest_mock_env_vars",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/conftest.py",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
       "source": "tests_test_phase2",
       "target": "tests_test_phase2_temp_env",
       "relation": "contains",
@@ -4064,13 +4412,24 @@
     },
     {
       "source": "tests_test_phase4",
+      "target": "tests_test_phase4_client",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4",
       "target": "tests_test_phase4_test_health_check",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_phase4.py",
-      "source_location": "L16",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -4081,7 +4440,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_phase4.py",
-      "source_location": "L28",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -4092,7 +4451,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_phase4.py",
-      "source_location": "L57",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -4103,18 +4462,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_phase4.py",
-      "source_location": "L78",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_phase4",
-      "target": "tests_test_phase4_client",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L8",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -4503,25 +4851,25 @@
       "weight": 1.0
     },
     {
-      "source": "main_rationale_100",
+      "source": "main_rationale_101",
       "target": "main_process_query",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "main.py",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
-      "source": "main_rationale_167",
+      "source": "main_rationale_168",
       "target": "main_reingest_logs",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "main.py",
-      "source_location": "L167",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -4536,14 +4884,14 @@
       "weight": 1.0
     },
     {
-      "source": "main_rationale_87",
+      "source": "main_rationale_88",
       "target": "main_health_check",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "main.py",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -4646,58 +4994,58 @@
       "weight": 1.0
     },
     {
-      "source": "tests_test_phase4_rationale_17",
-      "target": "tests_test_phase4_test_health_check",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L17",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_phase4_rationale_29",
-      "target": "tests_test_phase4_test_query_identifier_heavy",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L29",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_phase4_rationale_58",
-      "target": "tests_test_phase4_test_query_conceptual",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L58",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_phase4_rationale_79",
-      "target": "tests_test_phase4_test_query_empty_validation_error",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_phase4.py",
-      "source_location": "L79",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_phase4_rationale_9",
+      "source": "tests_test_phase4_rationale_11",
       "target": "tests_test_phase4_client",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_phase4.py",
-      "source_location": "L9",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_rationale_21",
+      "target": "tests_test_phase4_test_health_check",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_rationale_34",
+      "target": "tests_test_phase4_test_query_identifier_heavy",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_rationale_70",
+      "target": "tests_test_phase4_test_query_conceptual",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_phase4_rationale_97",
+      "target": "tests_test_phase4_test_query_empty_validation_error",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -4719,7 +5067,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "main.py",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 0.8
     },
     {
@@ -4730,7 +5078,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "main.py",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 0.8
     },
     {
@@ -4741,7 +5089,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "main.py",
-      "source_location": "L171",
+      "source_location": "L172",
       "weight": 0.8
     },
     {
@@ -4875,8 +5223,19 @@
       "source_file": "tests/test_phase3.py",
       "source_location": "L101",
       "weight": 0.8
+    },
+    {
+      "source": "tests_test_phase4_client",
+      "target": "src_pipeline_aiopsragpipeline",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "tests/test_phase4.py",
+      "source_location": "L15",
+      "weight": 0.8
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "50e1adc026833bd923feb250ac088b09ccd3ee5b"
+  "built_at_commit": "b71a1051efe63a6315886fd4c4dcf4550b3ccdf2"
 }

@@ -1,19 +1,16 @@
 {
   "0": "4. Phase-by-Phase Execution Roadmap",
-  "1": "test_phase3.py",
+  "1": "LexicalRetriever",
   "2": "AIOpsRAGPipeline",
   "3": "🔍 Adaptive Query-Type Routing in Hybrid RAG for AIOps",
   "4": "Architectural Refactoring Plan: Resolving Circular Dependencies",
-  "5": "min_max_scale",
-  "6": ".build_index",
-  "7": ".build_index",
+  "5": "Test Suite Stabilization Plan",
+  "6": "conftest.py",
   "8": "rules/graphify.md",
   "9": "workflows/graphify.md",
   "11": "download_logs.py",
-  "12": "CrossEncoderReranker",
+  "12": "test_phase3.py",
   "13": "DiagnosticGenerator",
-  "14": "temp_env",
   "15": "main.py",
-  "16": "test_phase4.py",
-  "18": "AdaptiveQueryRouter"
+  "18": "HybridRetriever"
 }

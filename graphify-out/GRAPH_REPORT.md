@@ -1,39 +1,36 @@
-# Graph Report - AIOps-adaptive-RAG  (2026-08-25)
+# Graph Report - AIOps-adaptive-RAG  (2026-08-27)
 
 ## Corpus Check
-- 21 files · ~6,021 words
+- 24 files · ~6,457 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 156 nodes · 264 edges · 17 communities (12 shown, 5 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.95)
+- 169 nodes · 282 edges · 14 communities (12 shown, 2 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `50e1adc0`
+- Built from commit: `b71a1051`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - 4. Phase-by-Phase Execution Roadmap
-- test_phase3.py
+- LexicalRetriever
 - AIOpsRAGPipeline
 - 🔍 Adaptive Query-Type Routing in Hybrid RAG for AIOps
 - Architectural Refactoring Plan: Resolving Circular Dependencies
-- min_max_scale
-- .build_index
-- .build_index
+- Test Suite Stabilization Plan
+- conftest.py
 - rules/graphify.md
 - workflows/graphify.md
-- CrossEncoderReranker
+- test_phase3.py
 - DiagnosticGenerator
-- temp_env
 - main.py
-- test_phase4.py
-- AdaptiveQueryRouter
+- HybridRetriever
 
 ## God Nodes (most connected - your core abstractions)
-1. `AIOpsRAGPipeline` - 20 edges
+1. `AIOpsRAGPipeline` - 23 edges
 2. `HybridRetriever` - 15 edges
 3. `LexicalRetriever` - 15 edges
 4. `DenseRetriever` - 14 edges
@@ -45,33 +42,33 @@
 10. `process_query()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `lifespan()` --uses--> `AIOpsRAGPipeline`  [INFERRED]
+  main.py → src/pipeline.py
 - `process_query()` --uses--> `AIOpsRAGPipeline`  [INFERRED]
   main.py → src/pipeline.py
 - `reingest_logs()` --uses--> `AIOpsRAGPipeline`  [INFERRED]
   main.py → src/pipeline.py
 - `load_inmemory_pipeline()` --uses--> `AIOpsRAGPipeline`  [INFERRED]
   app.py → src/pipeline.py
-- `lifespan()` --uses--> `AIOpsRAGPipeline`  [INFERRED]
-  main.py → src/pipeline.py
-- `test_generator()` --calls--> `DiagnosticGenerator`  [EXTRACTED]
-  tests/test_phase3.py → src/generator.py
+- `test_adaptive_fusion()` --calls--> `DenseRetriever`  [EXTRACTED]
+  tests/test_phase3.py → src/dense_retriever.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 5 thin omitted)
+## Communities (14 total, 2 thin omitted)
 
 ### Community 0 - "4. Phase-by-Phase Execution Roadmap"
 Cohesion: 0.10
 Nodes (20): 1. Executive Summary, 2. Technical Stack & AI Tooling, 3. High-Level System Architecture Flow, 4. Phase-by-Phase Execution Roadmap, 5. Research Methodology & Benchmarking, 6. Repository Layout Blueprint, Adaptive Query-Type Routing in Hybrid RAG for AIOps Log Diagnosis, AI Tooling Breakdown (+12 more)
 
-### Community 1 - "test_phase3.py"
-Cohesion: 0.19
-Nodes (11): DenseRetriever, HybridRetriever, LogIngestor, Any, LexicalRetriever, fixture, temp_env(), test_log_ingestor() (+3 more)
+### Community 1 - "LexicalRetriever"
+Cohesion: 0.13
+Nodes (10): ndarray, DenseRetriever, Any, min_max_scale(), Any, LexicalRetriever, Any, fixture (+2 more)
 
 ### Community 2 - "AIOpsRAGPipeline"
-Cohesion: 0.23
-Nodes (10): load_inmemory_pipeline(), Cached loader for in-memory pipeline instance. Uses @st.cache_resource to…, cache_resource, FastAPI, lifespan(), Application lifespan manager. Builds and initializes the AIOps Adaptive RAG…, AIOpsRAGPipeline, End-to-End Adaptive Hybrid RAG Pipeline for AIOps Log Diagnosis. Pipeline… (+2 more)
+Cohesion: 0.12
+Nodes (19): load_inmemory_pipeline(), Cached loader for in-memory pipeline instance. Uses @st.cache_resource to…, cache_resource, patch, AIOpsRAGPipeline, End-to-End Adaptive Hybrid RAG Pipeline for AIOps Log Diagnosis. Pipeline…, Factory method to instantiate and index the full pipeline with default…, test_full_pipeline() (+11 more)
 
 ### Community 3 - "🔍 Adaptive Query-Type Routing in Hybrid RAG for AIOps"
 Cohesion: 0.29
@@ -81,46 +78,46 @@ Nodes (6): Adaptive Query-Type Routing in Hybrid RAG for AIOps, Installation & S
 Cohesion: 0.25
 Nodes (7): Architectural Refactoring Plan: Resolving Circular Dependencies, Objective, Step 1: Clean the Presentation-to-Core Boundary, Step 2: Clean Level 1 Retrievers (Leaf Nodes), Step 3: Resolve the Fusion / Hybrid Retriever Entanglement, Step 4: Clean the Router, Step 5: Verification
 
-### Community 5 - "min_max_scale"
-Cohesion: 0.40
-Nodes (3): ndarray, min_max_scale(), Any
+### Community 5 - "Test Suite Stabilization Plan"
+Cohesion: 0.29
+Nodes (6): Objective, Step 1: Pytest Path Configuration, Step 2: Deterministic Environment Variables, Step 3: LLM Mocking Integration, Step 4: Verification, Test Suite Stabilization Plan
 
-### Community 12 - "CrossEncoderReranker"
-Cohesion: 0.22
-Nodes (6): CrossEncoder, CrossEncoderReranker, Any, Reranks a list of candidate chunks. Args: query: The user query string.…, Reranks initial fused candidate log chunks using a Cross-Encoder model., test_reranker()
+### Community 6 - "conftest.py"
+Cohesion: 0.67
+Nodes (3): mock_env_vars(), fixture, temp_env()
+
+### Community 12 - "test_phase3.py"
+Cohesion: 0.12
+Nodes (12): CrossEncoder, LogIngestor, Any, CrossEncoderReranker, Any, Reranks a list of candidate chunks. Args: query: The user query string.…, Reranks initial fused candidate log chunks using a Cross-Encoder model., test_log_ingestor() (+4 more)
 
 ### Community 13 - "DiagnosticGenerator"
-Cohesion: 0.39
+Cohesion: 0.33
 Nodes (3): DiagnosticGenerator, Any, Synthesizes grounded AIOps diagnostic answers from retrieved log chunks using:…
 
 ### Community 15 - "main.py"
-Cohesion: 0.23
-Nodes (15): BaseModel, get, ChunkInfo, health_check(), HealthResponse, IngestResponse, process_query(), QueryRequest (+7 more)
+Cohesion: 0.18
+Nodes (18): BaseModel, FastAPI, get, ChunkInfo, health_check(), HealthResponse, IngestResponse, lifespan() (+10 more)
 
-### Community 16 - "test_phase4.py"
-Cohesion: 0.17
-Nodes (11): client(), fixture, Test GET /health returns 200 OK and pipeline readiness status., Test POST /api/v1/query with identifier-heavy query. Verifies query_type is…, Test POST /api/v1/query with conceptual query. Verifies query_type is…, Test POST /api/v1/query with an empty query triggers Pydantic min_length…, TestClient fixture executing FastAPI lifespan events (startup & shutdown)., test_health_check() (+3 more)
-
-### Community 18 - "AdaptiveQueryRouter"
+### Community 18 - "HybridRetriever"
 Cohesion: 0.15
-Nodes (9): AdaptiveFusionEngine, Any, Combines the AdaptiveQueryRouter with the HybridRetriever to dynamically adjust…, Executes the full pipeline for a given user query., AdaptiveQueryRouter, Any, Classifies query into IDENTIFIER_HEAVY or CONCEPTUAL. Returns: Dict containing…, Adaptive Query Router for AIOps Log Diagnosis. Inspects queries for exact… (+1 more)
+Nodes (11): HybridRetriever, AdaptiveFusionEngine, Any, Combines the AdaptiveQueryRouter with the HybridRetriever to dynamically adjust…, Executes the full pipeline for a given user query., AdaptiveQueryRouter, Any, Classifies query into IDENTIFIER_HEAVY or CONCEPTUAL. Returns: Dict containing… (+3 more)
 
 ## Knowledge Gaps
-- **28 isolated node(s):** `graphify`, `Workflow: graphify`, `Problem Statement`, `Proposed Solution`, `Dual Deliverables` (+23 more)
+- **33 isolated node(s):** `graphify`, `Workflow: graphify`, `Problem Statement`, `Proposed Solution`, `Dual Deliverables` (+28 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AIOpsRAGPipeline` connect `AIOpsRAGPipeline` to `test_phase3.py`, `CrossEncoderReranker`, `DiagnosticGenerator`, `main.py`, `AdaptiveQueryRouter`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
-- **Why does `DiagnosticGenerator` connect `DiagnosticGenerator` to `test_phase3.py`, `AIOpsRAGPipeline`, `AdaptiveQueryRouter`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
-- **Why does `CrossEncoderReranker` connect `CrossEncoderReranker` to `test_phase3.py`, `AIOpsRAGPipeline`, `AdaptiveQueryRouter`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
-- **Are the 12 inferred relationships involving `AIOpsRAGPipeline` (e.g. with `load_inmemory_pipeline()` and `lifespan()`) actually correct?**
-  _`AIOpsRAGPipeline` has 12 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `AIOpsRAGPipeline` connect `AIOpsRAGPipeline` to `LexicalRetriever`, `test_phase3.py`, `DiagnosticGenerator`, `main.py`, `HybridRetriever`?**
+  _High betweenness centrality (0.156) - this node is a cross-community bridge._
+- **Why does `DiagnosticGenerator` connect `DiagnosticGenerator` to `AIOpsRAGPipeline`, `HybridRetriever`, `test_phase3.py`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `CrossEncoderReranker` connect `test_phase3.py` to `AIOpsRAGPipeline`, `HybridRetriever`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Are the 13 inferred relationships involving `AIOpsRAGPipeline` (e.g. with `load_inmemory_pipeline()` and `lifespan()`) actually correct?**
+  _`AIOpsRAGPipeline` has 13 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `HybridRetriever` (e.g. with `DenseRetriever` and `LexicalRetriever`) actually correct?**
   _`HybridRetriever` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `LexicalRetriever` (e.g. with `HybridRetriever` and `AIOpsRAGPipeline`) actually correct?**
