@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-08-28T21:05:47.069909",
+  "total_queries_evaluated": 100,
+  "quick_mode": false,
+  "metrics": {
+    "baseline": {
+      "overall": {
+        "precision_at_1": 0.38,
+        "mrr_at_3": 0.39,
+        "p95_latency_ms": 1238.56
+      },
+      "identifier_heavy": {
+        "precision_at_1": 0.04,
+        "mrr_at_3": 0.04,
+        "p95_latency_ms": 1228.8
+      },
+      "conceptual": {
+        "precision_at_1": 0.72,
+        "mrr_at_3": 0.74,
+        "p95_latency_ms": 1262.9
+      }
+    },
+    "adaptive": {
+      "overall": {
+        "precision_at_1": 0.65,
+        "mrr_at_3": 0.6717,
+        "p95_latency_ms": 5229.84
+      },
+      "identifier_heavy": {
+        "precision_at_1": 0.58,
+        "mrr_at_3": 0.6033,
+        "p95_latency_ms": 5248.05
+      },
+      "conceptual": {
+        "precision_at_1": 0.72,
+        "mrr_at_3": 0.74,
+        "p95_latency_ms": 5210.49
+      }
+    },
+    "improvements": {
+      "overall_precision_at_1_gain_pct": 71.05,
+      "identifier_heavy_precision_at_1_gain_pct": 1350.0
+    }
+  }
+}

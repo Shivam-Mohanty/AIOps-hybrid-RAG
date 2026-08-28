@@ -25,7 +25,11 @@ class LogIngestor:
             f.write("INFO 2026-08-12 10:04:00 shutting down\n")
             f.write("ERROR 2026-08-12 10:05:00 POD_TIMEOUT during termination\n")
             
-    def process(self) -> List[Dict[str, Any]]:
+    def process(self, force_reprocess: bool = False) -> List[Dict[str, Any]]:
+        if not force_reprocess and os.path.exists(self.processed_path):
+            with open(self.processed_path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+                
         if not os.path.exists(self.raw_path):
             self._create_mock_logs()
             

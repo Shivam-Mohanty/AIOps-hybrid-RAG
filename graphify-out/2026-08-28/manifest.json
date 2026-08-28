@@ -1,0 +1,1070 @@
+{
+  "pyrightconfig.json": {
+    "mtime": 1786553331.2034242,
+    "seen": 1787590982.077924,
+    "ast_hash": "0a9f4f940afaca368d7a331aa6847836",
+    "semantic_hash": ""
+  },
+  "src/dense_retriever.py": {
+    "mtime": 1786551476.0586267,
+    "seen": 1787590982.0779305,
+    "ast_hash": "a6bea71c4accb0c11e23122a16e4e770",
+    "semantic_hash": ""
+  },
+  "src/download_logs.py": {
+    "mtime": 1786551062.1891294,
+    "seen": 1787590982.0779333,
+    "ast_hash": "bca591b49e56f2269fa0e4c1c5a64f0b",
+    "semantic_hash": ""
+  },
+  "src/hybrid_retriever.py": {
+    "mtime": 1787680254.0694191,
+    "seen": 1787680990.316191,
+    "ast_hash": "d8ef0f8451a001fb930573d9cbd9276a",
+    "semantic_hash": ""
+  },
+  "src/ingest.py": {
+    "mtime": 1786551471.055717,
+    "seen": 1787590982.0779364,
+    "ast_hash": "8a415b250bb8c2bd00be8d3f4ad15149",
+    "semantic_hash": ""
+  },
+  "src/lexical_retriever.py": {
+    "mtime": 1786551483.5071783,
+    "seen": 1787590982.0779378,
+    "ast_hash": "da8f0b42823bcc646782eac29768aeb2",
+    "semantic_hash": ""
+  },
+  "tests/test_phase2.py": {
+    "mtime": 1786551485.083577,
+    "seen": 1787590982.0779393,
+    "ast_hash": "115be6f777690f1011cd69e7d066d5e4",
+    "semantic_hash": ""
+  },
+  ".agents/rules/graphify.md": {
+    "mtime": 1787590942.904693,
+    "seen": 1787590982.0779405,
+    "ast_hash": "a0e4d192b9e2e17256124dbfc8e24e6a",
+    "semantic_hash": ""
+  },
+  ".agents/workflows/graphify.md": {
+    "mtime": 1787590942.90748,
+    "seen": 1787590982.0779417,
+    "ast_hash": "a831cf3669f1e6ab85d8a80ebe655f99",
+    "semantic_hash": ""
+  },
+  "PLAN.md": {
+    "mtime": 1786550904.402388,
+    "seen": 1787590982.0779428,
+    "ast_hash": "3511d8642c1bbe2f6834a0d23eda779e",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1787592111.4390745,
+    "seen": 1787678305.5325863,
+    "ast_hash": "51d56207b308704308234d0c672f9523",
+    "semantic_hash": ""
+  },
+  "data/raw/anomaly_labels.txt": {
+    "mtime": 1543244536.0,
+    "seen": 1787590982.0779457,
+    "ast_hash": "23196df5a1954a6344a206c5af0909de",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1787677485.2003324,
+    "seen": 1787678305.5325902,
+    "ast_hash": "0c23e821c9c596d852bc79141fc86761",
+    "semantic_hash": ""
+  },
+  "src/fusion.py": {
+    "mtime": 1787680235.3453262,
+    "seen": 1787680990.316184,
+    "ast_hash": "ca8ccffd4971eb81725eec00c7387e2d",
+    "semantic_hash": ""
+  },
+  "src/generator.py": {
+    "mtime": 1787591202.9303658,
+    "seen": 1787591519.4426143,
+    "ast_hash": "9ab1b41838349e3e18e8497de829abc9",
+    "semantic_hash": ""
+  },
+  "src/pipeline.py": {
+    "mtime": 1787680270.527917,
+    "seen": 1787680990.316199,
+    "ast_hash": "c7478ba4a8e9505949d83d6ff12da6bd",
+    "semantic_hash": ""
+  },
+  "src/reranker.py": {
+    "mtime": 1787591197.6364186,
+    "seen": 1787591519.4426253,
+    "ast_hash": "4747e348344bb1f55f8f9d9da8655a67",
+    "semantic_hash": ""
+  },
+  "src/router.py": {
+    "mtime": 1787591189.4923072,
+    "seen": 1787591519.4426265,
+    "ast_hash": "665740dd06df1c895e51d5313f6cc900",
+    "semantic_hash": ""
+  },
+  "tests/test_phase3.py": {
+    "mtime": 1787680286.1314645,
+    "seen": 1787680990.3162081,
+    "ast_hash": "089b8d34bf9f366a8c7f1d4362efe9d9",
+    "semantic_hash": ""
+  },
+  "app.py": {
+    "mtime": 1787677497.9728336,
+    "seen": 1787678305.5325344,
+    "ast_hash": "ca8d3b200aa1299680823c82b4f54236",
+    "semantic_hash": ""
+  },
+  "main.py": {
+    "mtime": 1787730459.8347864,
+    "seen": 1787776977.3721554,
+    "ast_hash": "06230acf16b3755b2774b422dc3571af",
+    "semantic_hash": ""
+  },
+  "tests/test_phase4.py": {
+    "mtime": 1787730880.8576849,
+    "seen": 1787776977.3722057,
+    "ast_hash": "288e260ba0ecaef76dc266258482ac13",
+    "semantic_hash": ""
+  },
+  "REFACTOR_PLAN.md": {
+    "mtime": 1787679455.6063838,
+    "seen": 1787680990.3162231,
+    "ast_hash": "5739b7f7612a778013f9955daa481ce9",
+    "semantic_hash": ""
+  },
+  "scratch_test.py": {
+    "mtime": 1787730577.0681794,
+    "seen": 1787776977.372166,
+    "ast_hash": "4ccd1d1e95924f448730c64b1e72f02c",
+    "semantic_hash": ""
+  },
+  "tests/conftest.py": {
+    "mtime": 1787730869.8137138,
+    "seen": 1787776977.3721983,
+    "ast_hash": "b064c730e8b921e56065099eef00ae46",
+    "semantic_hash": ""
+  },
+  "TEST_STABILIZATION.md": {
+    "mtime": 1787729948.6070342,
+    "seen": 1787776977.3722212,
+    "ast_hash": "6e606e7ee771a8d61b8c7cb5fa8f470f",
+    "semantic_hash": ""
+  },
+  "ponytail/.agents/plugins/marketplace.json": {
+    "mtime": 1787900657.2362928,
+    "seen": 1787900830.8211331,
+    "ast_hash": "c3cd74c0b7ac03e18cfe92ef4051d5e3",
+    "semantic_hash": ""
+  },
+  "ponytail/.claude-plugin/marketplace.json": {
+    "mtime": 1787900657.2393951,
+    "seen": 1787900830.821137,
+    "ast_hash": "ca299f3c376e645302af7615192f315f",
+    "semantic_hash": ""
+  },
+  "ponytail/.claude-plugin/plugin.json": {
+    "mtime": 1787900657.2393951,
+    "seen": 1787900830.821139,
+    "ast_hash": "bdc360896a75be190dbf3d90ee4aea46",
+    "semantic_hash": ""
+  },
+  "ponytail/.codex-plugin/plugin.json": {
+    "mtime": 1787900657.243021,
+    "seen": 1787900830.821142,
+    "ast_hash": "bff3275c4d0b9940408acf95756486f0",
+    "semantic_hash": ""
+  },
+  "ponytail/.devin-plugin/plugin.json": {
+    "mtime": 1787900657.2475452,
+    "seen": 1787900830.8211436,
+    "ast_hash": "91180f301cfee823b6b973075335be7d",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/plugin/marketplace.json": {
+    "mtime": 1787900657.2519875,
+    "seen": 1787900830.8211455,
+    "ast_hash": "b75009ddf97b3fb5096a0755d59b7361",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/plugin/plugin.json": {
+    "mtime": 1787900657.252986,
+    "seen": 1787900830.8211472,
+    "ast_hash": "5a33934f9780ea7719ca9dc4b8823a77",
+    "semantic_hash": ""
+  },
+  "ponytail/.grok-plugin/marketplace.json": {
+    "mtime": 1787900657.2579744,
+    "seen": 1787900830.8211486,
+    "ast_hash": "88fbfebff9a22e556fbcd0d216c70c57",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/plugins/ponytail-frontmatter.cjs": {
+    "mtime": 1787900657.2796652,
+    "seen": 1787900830.8211503,
+    "ast_hash": "870b39a82389de2c3b266123b301aa05",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/plugins/ponytail.mjs": {
+    "mtime": 1787900657.2812092,
+    "seen": 1787900830.8211515,
+    "ast_hash": "db7e606e726a34494cbe23b395fe89c9",
+    "semantic_hash": ""
+  },
+  "ponytail/.qoder-plugin/plugin.json": {
+    "mtime": 1787900657.2827392,
+    "seen": 1787900830.8211532,
+    "ast_hash": "64983bd08a7299112c378cf9d444b00b",
+    "semantic_hash": ""
+  },
+  "ponytail/__init__.py": {
+    "mtime": 1787900657.2954302,
+    "seen": 1787900830.8211546,
+    "ast_hash": "705c2693f36ce9b6980067bbe041f68c",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/agentic/complete.py": {
+    "mtime": 1787900657.324663,
+    "seen": 1787900830.821156,
+    "ast_hash": "0318bfe6481e3eea4162e7e5ba2a5369",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/agentic/judge.py": {
+    "mtime": 1787900657.3251717,
+    "seen": 1787900830.8211582,
+    "ast_hash": "08582e08f01b1ac46f54a14dab72e6be",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/agentic/run.py": {
+    "mtime": 1787900657.3261817,
+    "seen": 1787900830.8211596,
+    "ast_hash": "f8a60ea5be8c338ef3c2489a6dcd5ba8",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/agentic/tasks.py": {
+    "mtime": 1787900657.327207,
+    "seen": 1787900830.8211613,
+    "ast_hash": "ef316e09ee71dc534d31ef01d4ed759a",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/arms/baseline.js": {
+    "mtime": 1787900657.328725,
+    "seen": 1787900830.8211632,
+    "ast_hash": "073233d7847b7c6ab8e6379e5d755e4c",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/arms/caveman.js": {
+    "mtime": 1787900657.330326,
+    "seen": 1787900830.8211658,
+    "ast_hash": "e6324bb82fe7688591e6c9f5051b8b85",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/arms/ponytail.js": {
+    "mtime": 1787900657.3313222,
+    "seen": 1787900830.8211675,
+    "ast_hash": "f6bd007f2fb681efe40847f8cd126ee2",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/behavior.js": {
+    "mtime": 1787900657.3313222,
+    "seen": 1787900830.821169,
+    "ast_hash": "6e9a7ca610943cb1fad56a11c90bbf9c",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/benchmark-local.py": {
+    "mtime": 1787900657.3342097,
+    "seen": 1787900830.82117,
+    "ast_hash": "41a7b549d371d6e3da58ef92c76258b3",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/claude-email.js": {
+    "mtime": 1787900657.3354392,
+    "seen": 1787900830.8211718,
+    "ast_hash": "baf02a95a2c547a2c5132757b01a69dd",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/correctness.js": {
+    "mtime": 1787900657.3354392,
+    "seen": 1787900830.8211732,
+    "ast_hash": "0770c9962d796402b21e40a30b3208d3",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/correctness.test.js": {
+    "mtime": 1787900657.3369465,
+    "seen": 1787900830.8211749,
+    "ast_hash": "588cc05cf9ac2a7985322208c702344f",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/generate-examples.mjs": {
+    "mtime": 1787900657.337956,
+    "seen": 1787900830.8211763,
+    "ast_hash": "c8c09526736a8be8378c51f08309c8a0",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/loc.js": {
+    "mtime": 1787900657.337956,
+    "seen": 1787900830.821178,
+    "ast_hash": "e3e3e740f33fb1581324c2020997a999",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/loc.test.js": {
+    "mtime": 1787900657.337956,
+    "seen": 1787900830.8211794,
+    "ast_hash": "886c3042596a5d575adb74f43579e143",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/model-email.js": {
+    "mtime": 1787900657.3396273,
+    "seen": 1787900830.8211806,
+    "ast_hash": "3da9411358aa7c2cacf989efc26458d2",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/prompts.json": {
+    "mtime": 1787900657.342635,
+    "seen": 1787900830.821182,
+    "ast_hash": "f28e27909ca8215e87fef603e450f2e9",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/robustness-audit.js": {
+    "mtime": 1787900657.3529134,
+    "seen": 1787900830.8211832,
+    "ast_hash": "88c0defb53a17d2baff80696851c58ed",
+    "semantic_hash": ""
+  },
+  "ponytail/gemini-extension.json": {
+    "mtime": 1787900657.373277,
+    "seen": 1787900830.8211844,
+    "ast_hash": "b16b3c278a2d4b072ce9b06d97efb93a",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/claude-codex-hooks.json": {
+    "mtime": 1787900657.3747892,
+    "seen": 1787900830.821186,
+    "ast_hash": "3575797115ccc0d6c30c350b08ff3c69",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/copilot-hooks.json": {
+    "mtime": 1787900657.3753133,
+    "seen": 1787900830.8211875,
+    "ast_hash": "251b4b6a60ea59ceefe888c641517707",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-activate.js": {
+    "mtime": 1787900657.376322,
+    "seen": 1787900830.821189,
+    "ast_hash": "4685e4c29612e36d82bd414d457f309a",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-config.js": {
+    "mtime": 1787900657.3768513,
+    "seen": 1787900830.82119,
+    "ast_hash": "b4a41f88d457b34bfccd9f6f18a6dab0",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-instructions.js": {
+    "mtime": 1787900657.3778603,
+    "seen": 1787900830.8211913,
+    "ast_hash": "c5e13a48b9bbde5c95c5cb19c57e39cd",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-mode-tracker.js": {
+    "mtime": 1787900657.3778603,
+    "seen": 1787900830.8211927,
+    "ast_hash": "4eb352ea075b4df43978232a6e15e8f0",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-runtime.js": {
+    "mtime": 1787900657.3793674,
+    "seen": 1787900830.821194,
+    "ast_hash": "6460f00d5bbe842e49d178fea8b2c01b",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-statusline.ps1": {
+    "mtime": 1787900657.380378,
+    "seen": 1787900830.8211956,
+    "ast_hash": "4885b4c7b1c32b8128bd5791d0aa3e61",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-statusline.sh": {
+    "mtime": 1787900657.380378,
+    "seen": 1787900830.8211968,
+    "ast_hash": "3c68bbb1674e65b6bc3a62161da758dd",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/ponytail-subagent.js": {
+    "mtime": 1787900657.38254,
+    "seen": 1787900830.8211982,
+    "ast_hash": "d3723a31ba4b64e56782eca40e309cd1",
+    "semantic_hash": ""
+  },
+  "ponytail/hooks/qoder-hooks.json": {
+    "mtime": 1787900657.383553,
+    "seen": 1787900830.8211997,
+    "ast_hash": "f0163bb61a4dd79ed4d37ea138e3785a",
+    "semantic_hash": ""
+  },
+  "ponytail/opencode.json": {
+    "mtime": 1787900657.3845549,
+    "seen": 1787900830.8212008,
+    "ast_hash": "12480805d334400bc7fb057cee96931e",
+    "semantic_hash": ""
+  },
+  "ponytail/package.json": {
+    "mtime": 1787900657.3850634,
+    "seen": 1787900830.8212023,
+    "ast_hash": "fc801d38c57a4aec5c8a336c12ac28a6",
+    "semantic_hash": ""
+  },
+  "ponytail/pi-extension/index.js": {
+    "mtime": 1787900657.3870754,
+    "seen": 1787900830.8212037,
+    "ast_hash": "ba71ef8862fa61750cf87881ace0abf7",
+    "semantic_hash": ""
+  },
+  "ponytail/pi-extension/package.json": {
+    "mtime": 1787900657.3870754,
+    "seen": 1787900830.821205,
+    "ast_hash": "0c45a7cf9e637fd58fdeb039d4109937",
+    "semantic_hash": ""
+  },
+  "ponytail/pi-extension/test/extension.test.js": {
+    "mtime": 1787900657.3885825,
+    "seen": 1787900830.8212063,
+    "ast_hash": "b24cefc81809f79f59dd7626c18910be",
+    "semantic_hash": ""
+  },
+  "ponytail/pi-extension/test/helpers.test.js": {
+    "mtime": 1787900657.3895934,
+    "seen": 1787900830.8212075,
+    "ast_hash": "c65fbe1da25ab13ed78225f215f34680",
+    "semantic_hash": ""
+  },
+  "ponytail/plugin.json": {
+    "mtime": 1787900657.3906054,
+    "seen": 1787900830.8212094,
+    "ast_hash": "5f881f3c7e48ce9b8aeee891d808ca6b",
+    "semantic_hash": ""
+  },
+  "ponytail/ponytail-mcp/index.js": {
+    "mtime": 1787900657.3937466,
+    "seen": 1787900830.8212109,
+    "ast_hash": "9b0b601319251c4d1465eacec4f90636",
+    "semantic_hash": ""
+  },
+  "ponytail/ponytail-mcp/instructions.js": {
+    "mtime": 1787900657.3947465,
+    "seen": 1787900830.8212128,
+    "ast_hash": "c2326d71248aa7cac50e41654ede766e",
+    "semantic_hash": ""
+  },
+  "ponytail/ponytail-mcp/package.json": {
+    "mtime": 1787900657.3965607,
+    "seen": 1787900830.821214,
+    "ast_hash": "744678fb00b3f479f5c47950ba1e09ac",
+    "semantic_hash": ""
+  },
+  "ponytail/ponytail-mcp/test/instructions.test.js": {
+    "mtime": 1787900657.3975708,
+    "seen": 1787900830.8212152,
+    "ast_hash": "2bfbe70d4fe56e58ea50028d43c3640a",
+    "semantic_hash": ""
+  },
+  "ponytail/scripts/build-openclaw-skills.js": {
+    "mtime": 1787900657.3995795,
+    "seen": 1787900830.8212166,
+    "ast_hash": "0055011ab7f4bfc95df429c443726c26",
+    "semantic_hash": ""
+  },
+  "ponytail/scripts/check-rule-copies.js": {
+    "mtime": 1787900657.3995795,
+    "seen": 1787900830.821218,
+    "ast_hash": "80e481a56c2773aff5542afe6b075a93",
+    "semantic_hash": ""
+  },
+  "ponytail/scripts/check-versions.js": {
+    "mtime": 1787900657.4006639,
+    "seen": 1787900830.8212197,
+    "ast_hash": "a5e3758ba5e66f433e50021f9a0e0a2e",
+    "semantic_hash": ""
+  },
+  "ponytail/scripts/publish-openclaw-skills.js": {
+    "mtime": 1787900657.4016633,
+    "seen": 1787900830.8212214,
+    "ast_hash": "d6f16edcfcc54eff1a12cf8647b79460",
+    "semantic_hash": ""
+  },
+  "ponytail/scripts/uninstall.js": {
+    "mtime": 1787900657.402664,
+    "seen": 1787900830.821223,
+    "ast_hash": "1da201e1713dd82f9ec90e109ed93ef3",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/behavior.test.js": {
+    "mtime": 1787900657.4102423,
+    "seen": 1787900830.8212245,
+    "ast_hash": "59fd68d918a7cc82eea0edacc76445fa",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/commands.test.js": {
+    "mtime": 1787900657.4117508,
+    "seen": 1787900830.8212256,
+    "ast_hash": "7c3ad9c51608149f57bef1f8536471bf",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/copilot-plugin.test.js": {
+    "mtime": 1787900657.4123876,
+    "seen": 1787900830.8212295,
+    "ast_hash": "a99f28dd3010c5d202f791b80328405a",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/correctness.test.js": {
+    "mtime": 1787900657.4134004,
+    "seen": 1787900830.821231,
+    "ast_hash": "f7a99c00d3c0666eba246073b5f6b214",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/gemini-extension.test.js": {
+    "mtime": 1787900657.4154491,
+    "seen": 1787900830.8212323,
+    "ast_hash": "5f8c29140ebc8355baa7b84024bbe9ca",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/grok-plugin.test.js": {
+    "mtime": 1787900657.4154491,
+    "seen": 1787900830.821234,
+    "ast_hash": "1c2ff3c037c6df18c9adfc7c7117287f",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/hermes-plugin.test.js": {
+    "mtime": 1787900657.4164572,
+    "seen": 1787900830.8212354,
+    "ast_hash": "318fc63da59308289bab647cf86bf74d",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/hooks-windows.test.js": {
+    "mtime": 1787900657.4174583,
+    "seen": 1787900830.821237,
+    "ast_hash": "6610be0e0336212ab478df22d6f642d1",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/hooks.test.js": {
+    "mtime": 1787900657.4174583,
+    "seen": 1787900830.8212385,
+    "ast_hash": "5fdcaaa88aa1d7f1205d61bbb6bac1fa",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/openclaw-skills.test.js": {
+    "mtime": 1787900657.4195015,
+    "seen": 1787900830.8212397,
+    "ast_hash": "dc0db8ff7c7973fd331f497ac77a5c94",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/opencode-plugin.test.js": {
+    "mtime": 1787900657.4195015,
+    "seen": 1787900830.8212414,
+    "ast_hash": "43b3f5cc384fcd2cc8fcdef45da98347",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/package-scripts.test.js": {
+    "mtime": 1787900657.4210262,
+    "seen": 1787900830.8212426,
+    "ast_hash": "c64482f165911c6d0c552ae2e7e5e03d",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/package.test.js": {
+    "mtime": 1787900657.4210262,
+    "seen": 1787900830.8212442,
+    "ast_hash": "5061705c29fe6c13f91b5a4bb04ff8a9",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/qoder-plugin.test.js": {
+    "mtime": 1787900657.4220333,
+    "seen": 1787900830.8212454,
+    "ast_hash": "962fc60126442a3096fa8cc9cda6d3a0",
+    "semantic_hash": ""
+  },
+  "ponytail/tests/uninstall.test.js": {
+    "mtime": 1787900657.4230423,
+    "seen": 1787900830.8212469,
+    "ast_hash": "bbc61973d3a1ed91cbdc4d7b2b02bcc8",
+    "semantic_hash": ""
+  },
+  ".agents/rules/ponytail.md": {
+    "mtime": 1787900808.999047,
+    "seen": 1787900830.8212926,
+    "ast_hash": "2d922daa034b7081de0bcd1a1fd01040",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1787900813.2519417,
+    "seen": 1787900830.8212972,
+    "ast_hash": "2d922daa034b7081de0bcd1a1fd01040",
+    "semantic_hash": ""
+  },
+  "PLANv2.md": {
+    "mtime": 1787898109.6586287,
+    "seen": 1787900830.821301,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ponytail/.agents/rules/ponytail.md": {
+    "mtime": 1787900657.2372892,
+    "seen": 1787900830.821312,
+    "ast_hash": "c015b34524a6b541eb95b792e6e61626",
+    "semantic_hash": ""
+  },
+  "ponytail/.clinerules/ponytail.md": {
+    "mtime": 1787900657.2420263,
+    "seen": 1787900830.8213134,
+    "ast_hash": "c015b34524a6b541eb95b792e6e61626",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/FUNDING.yml": {
+    "mtime": 1787900657.2495587,
+    "seen": 1787900830.821315,
+    "ast_hash": "1c95421c1ec3ffa02d51acf83972c6e4",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/copilot-instructions.md": {
+    "mtime": 1787900657.2509897,
+    "seen": 1787900830.8213162,
+    "ast_hash": "c015b34524a6b541eb95b792e6e61626",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/workflows/publish.yml": {
+    "mtime": 1787900657.2534938,
+    "seen": 1787900830.821318,
+    "ast_hash": "49a523e551e09614745b7506bfbe99d5",
+    "semantic_hash": ""
+  },
+  "ponytail/.github/workflows/test.yml": {
+    "mtime": 1787900657.255509,
+    "seen": 1787900830.8213193,
+    "ast_hash": "b516312d8b3b84c1a2cc263586e1e384",
+    "semantic_hash": ""
+  },
+  "ponytail/.kiro/steering/ponytail.md": {
+    "mtime": 1787900657.2595217,
+    "seen": 1787900830.821321,
+    "ast_hash": "af036f3c54f2241c7dc8e8ea64058cdb",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail-audit/SKILL.md": {
+    "mtime": 1787900657.262112,
+    "seen": 1787900830.8213224,
+    "ast_hash": "14b0a5b743fe349763c26323d5526539",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail-debt/SKILL.md": {
+    "mtime": 1787900657.263122,
+    "seen": 1787900830.821324,
+    "ast_hash": "72bd269c1559ee41a29dff0b4d95f68f",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail-gain/SKILL.md": {
+    "mtime": 1787900657.2651782,
+    "seen": 1787900830.8213253,
+    "ast_hash": "2f9106922eccfbdde5e6f5fe0063ac32",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail-help/SKILL.md": {
+    "mtime": 1787900657.267187,
+    "seen": 1787900830.8213267,
+    "ast_hash": "26ae3a4ec5bf36739bc7ba2fe49c631c",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail-review/SKILL.md": {
+    "mtime": 1787900657.267187,
+    "seen": 1787900830.8213284,
+    "ast_hash": "0e4dc0ffba47ca7a35339deb1c052666",
+    "semantic_hash": ""
+  },
+  "ponytail/.openclaw/skills/ponytail/SKILL.md": {
+    "mtime": 1787900657.2692313,
+    "seen": 1787900830.82133,
+    "ast_hash": "701638c238d6b9797e7f8eecb919eb84",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail-audit.md": {
+    "mtime": 1787900657.2727828,
+    "seen": 1787900830.821332,
+    "ast_hash": "760d4b0812ee9005002124c0db2b8052",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail-debt.md": {
+    "mtime": 1787900657.2737834,
+    "seen": 1787900830.8213334,
+    "ast_hash": "84e41d00f3de3cf62a704634a389b20f",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail-gain.md": {
+    "mtime": 1787900657.2747812,
+    "seen": 1787900830.8213348,
+    "ast_hash": "ced6077c8d53ec2608d5b592647d4108",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail-help.md": {
+    "mtime": 1787900657.276301,
+    "seen": 1787900830.8213363,
+    "ast_hash": "9da7f5e2ae24d3274cedddd95aa7d9be",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail-review.md": {
+    "mtime": 1787900657.2768104,
+    "seen": 1787900830.821338,
+    "ast_hash": "50d2e63342d72f465d5b7dd5b5f9fa9b",
+    "semantic_hash": ""
+  },
+  "ponytail/.opencode/command/ponytail.md": {
+    "mtime": 1787900657.277823,
+    "seen": 1787900830.8213394,
+    "ast_hash": "c7edc37c98056293f5341e27d047849a",
+    "semantic_hash": ""
+  },
+  "ponytail/.qoder/rules/ponytail.md": {
+    "mtime": 1787900657.2852795,
+    "seen": 1787900830.821341,
+    "ast_hash": "c015b34524a6b541eb95b792e6e61626",
+    "semantic_hash": ""
+  },
+  "ponytail/.windsurf/rules/ponytail.md": {
+    "mtime": 1787900657.2893345,
+    "seen": 1787900830.8213425,
+    "ast_hash": "c015b34524a6b541eb95b792e6e61626",
+    "semantic_hash": ""
+  },
+  "ponytail/AGENTS.md": {
+    "mtime": 1787900657.2893345,
+    "seen": 1787900830.8213441,
+    "ast_hash": "228d722e628b564a86e32fd78ed78df5",
+    "semantic_hash": ""
+  },
+  "ponytail/README.es.md": {
+    "mtime": 1787900657.2914224,
+    "seen": 1787900830.8213456,
+    "ast_hash": "98466102bf0d7ba48803fc20b81cbeb6",
+    "semantic_hash": ""
+  },
+  "ponytail/README.ko.md": {
+    "mtime": 1787900657.2934306,
+    "seen": 1787900830.8213468,
+    "ast_hash": "fdf276da6b5c2103ab856389e9a0268f",
+    "semantic_hash": ""
+  },
+  "ponytail/README.md": {
+    "mtime": 1787900657.2944314,
+    "seen": 1787900830.8213484,
+    "ast_hash": "c620c5f47a7e6f38c6ec13835e318217",
+    "semantic_hash": ""
+  },
+  "ponytail/after-install.md": {
+    "mtime": 1787900657.2954302,
+    "seen": 1787900830.8213496,
+    "ast_hash": "57c34f115834fd638a9377df2e4edcb2",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/README.md": {
+    "mtime": 1787900657.3216534,
+    "seen": 1787900830.8213515,
+    "ast_hash": "76ce692157e316a1721f6194091027de",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/agentic/README.md": {
+    "mtime": 1787900657.323664,
+    "seen": 1787900830.8213527,
+    "ast_hash": "2110f73dc979181226d8cd11de19e0ff",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/arms/caveman-SKILL.md": {
+    "mtime": 1787900657.3297894,
+    "seen": 1787900830.8213542,
+    "ast_hash": "c5f031e74f07becd926ad5013207268e",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/behavior.yaml": {
+    "mtime": 1787900657.3332002,
+    "seen": 1787900830.8213558,
+    "ast_hash": "a3977ccd494d268533e9b90b00fa574d",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/promptfooconfig.gemini.yaml": {
+    "mtime": 1787900657.3406377,
+    "seen": 1787900830.821357,
+    "ast_hash": "97d609a3cc06e3a4840fb3c703ff31f0",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/promptfooconfig.gpt-newest.yaml": {
+    "mtime": 1787900657.3406377,
+    "seen": 1787900830.8213584,
+    "ast_hash": "a0f3d1a275dd6f21dd87ab4ec16b5287",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/promptfooconfig.gpt.yaml": {
+    "mtime": 1787900657.3416367,
+    "seen": 1787900830.8213599,
+    "ast_hash": "ad48e31c6e0a12a18c0cebcb97304758",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/promptfooconfig.yaml": {
+    "mtime": 1787900657.342635,
+    "seen": 1787900830.821361,
+    "ast_hash": "b50b636bee26e11d67c4ae6a889174ce",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-12-caveman-vs-ponytail.md": {
+    "mtime": 1787900657.343635,
+    "seen": 1787900830.8213625,
+    "ast_hash": "203e4970502ff6da111b25149f11628e",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-12-v4-hardening-vs-caveman.md": {
+    "mtime": 1787900657.3448348,
+    "seen": 1787900830.8213637,
+    "ast_hash": "b45dfa29e641dc4a2d079b910d7df996",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-15-llama3.2-local.md": {
+    "mtime": 1787900657.3463447,
+    "seen": 1787900830.8213649,
+    "ast_hash": "4c8057b3fa9ac3a4bc27f80cbb88e1d0",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-16-correctness-gate-fix.md": {
+    "mtime": 1787900657.3463447,
+    "seen": 1787900830.8213668,
+    "ast_hash": "06154d837a458cea705ade22e689a849",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-16-robustness-audit.md": {
+    "mtime": 1787900657.3478725,
+    "seen": 1787900830.8213677,
+    "ast_hash": "b97e271734683394073e162a9e25c51f",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-17-agentic-safety.md": {
+    "mtime": 1787900657.3478725,
+    "seen": 1787900830.8213694,
+    "ast_hash": "18d9f1cb59166005acd9f3c9ce23c3da",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-17-cost-verification.md": {
+    "mtime": 1787900657.349396,
+    "seen": 1787900830.8213706,
+    "ast_hash": "b2068693bb62620ae0661eb292d12572",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-18-agentic.md": {
+    "mtime": 1787900657.3514051,
+    "seen": 1787900830.8213723,
+    "ast_hash": "6215f48140cf6e396655451651299a09",
+    "semantic_hash": ""
+  },
+  "ponytail/benchmarks/results/2026-06-22-issue-245-217-comprehension.md": {
+    "mtime": 1787900657.3514051,
+    "seen": 1787900830.8213735,
+    "ast_hash": "58fc7e70827dc04b1c3c3efed87b4a11",
+    "semantic_hash": ""
+  },
+  "ponytail/docs/agent-portability.md": {
+    "mtime": 1787900657.3594668,
+    "seen": 1787900830.821375,
+    "ast_hash": "34ea926a766e3ef17ad9b97fe912131f",
+    "semantic_hash": ""
+  },
+  "ponytail/docs/platform-native.md": {
+    "mtime": 1787900657.3599837,
+    "seen": 1787900830.8213766,
+    "ast_hash": "8c288a68c8e58e957081e5eb34969fe1",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/README.md": {
+    "mtime": 1787900657.3625188,
+    "seen": 1787900830.821378,
+    "ast_hash": "1ccf04b6982dd6949ccd6ae93f37c789",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/csv-sum.md": {
+    "mtime": 1787900657.363739,
+    "seen": 1787900830.8213797,
+    "ast_hash": "654b6922e3a97e0e88e7b82a4a7b1d76",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/debounce.md": {
+    "mtime": 1787900657.3652425,
+    "seen": 1787900830.821381,
+    "ast_hash": "5423fe676f023b3b1225753ed91457c0",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/deep-clone.md": {
+    "mtime": 1787900657.366251,
+    "seen": 1787900830.821383,
+    "ast_hash": "3746d6eb9863908919b31c7a698f3643",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/email-validation.md": {
+    "mtime": 1787900657.3672535,
+    "seen": 1787900830.8213842,
+    "ast_hash": "1a482f1e8205b06da1dee0edffaf09b2",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/group-by.md": {
+    "mtime": 1787900657.3682516,
+    "seen": 1787900830.821386,
+    "ast_hash": "ba9609a1c861757636b1ddfa88a7989c",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/infinite-scroll.md": {
+    "mtime": 1787900657.3682516,
+    "seen": 1787900830.8213873,
+    "ast_hash": "b844370bbdecac312c25156cd78137cf",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/modal-dialog.md": {
+    "mtime": 1787900657.3692534,
+    "seen": 1787900830.8213887,
+    "ast_hash": "d837b1cbfa3e27be565e6c7277a9e07e",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/number-formatting.md": {
+    "mtime": 1787900657.3702667,
+    "seen": 1787900830.8213904,
+    "ast_hash": "12601f928f9424cc9495a1ed6a8f283d",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/rate-limit.md": {
+    "mtime": 1787900657.3712754,
+    "seen": 1787900830.8213916,
+    "ast_hash": "4b01ce1151172ef3f4a41b6c63627796",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/react-countdown.md": {
+    "mtime": 1787900657.3712754,
+    "seen": 1787900830.821393,
+    "ast_hash": "c1fe3fc74588421ae88eb0b2399c605e",
+    "semantic_hash": ""
+  },
+  "ponytail/examples/url-params.md": {
+    "mtime": 1787900657.3722742,
+    "seen": 1787900830.821394,
+    "ast_hash": "88a9ab4bf81bfef992f99d5a83d9c61e",
+    "semantic_hash": ""
+  },
+  "ponytail/plugin.yaml": {
+    "mtime": 1787900657.3906054,
+    "seen": 1787900830.8213952,
+    "ast_hash": "12497cda2ceb4fd702fcb789ccfd4c7f",
+    "semantic_hash": ""
+  },
+  "ponytail/ponytail-mcp/README.md": {
+    "mtime": 1787900657.3927462,
+    "seen": 1787900830.8213968,
+    "ast_hash": "87cf95a35697635b9d823f67699df535",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail-audit/SKILL.md": {
+    "mtime": 1787900657.4041796,
+    "seen": 1787900830.821398,
+    "ast_hash": "741076540e91247a0bace7b89c27ac6b",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail-debt/SKILL.md": {
+    "mtime": 1787900657.405179,
+    "seen": 1787900830.8214092,
+    "ast_hash": "19c1eef33c9b109abb5805a762a545c8",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail-gain/SKILL.md": {
+    "mtime": 1787900657.4066844,
+    "seen": 1787900830.821411,
+    "ast_hash": "8f9cd980326238785d2fc23a9cfddc96",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail-help/SKILL.md": {
+    "mtime": 1787900657.4066844,
+    "seen": 1787900830.8214123,
+    "ast_hash": "25b3214341fdc2f0805d2f8a5da6fefd",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail-review/SKILL.md": {
+    "mtime": 1787900657.4087198,
+    "seen": 1787900830.821414,
+    "ast_hash": "52f93e973047baa9a906c6dc5879a4a6",
+    "semantic_hash": ""
+  },
+  "ponytail/skills/ponytail/SKILL.md": {
+    "mtime": 1787900657.409235,
+    "seen": 1787900830.8214152,
+    "ast_hash": "33f013ce03c8c66a6002ef941a433b81",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/benchmark-3model.svg": {
+    "mtime": 1787900657.2982817,
+    "seen": 1787900830.8214188,
+    "ast_hash": "c1c3a91776193c98d6ff90de3d6310c0",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/benchmark-agentic.svg": {
+    "mtime": 1787900657.299301,
+    "seen": 1787900830.82142,
+    "ast_hash": "004c0e7f418fa139e431cf7c03c166ee",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/logo-dark.png": {
+    "mtime": 1787900657.3028224,
+    "seen": 1787900830.8214214,
+    "ast_hash": "04333e49586d3a7e52dc0e99524058c8",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/logo-dark.svg": {
+    "mtime": 1787900657.3043654,
+    "seen": 1787900830.821423,
+    "ast_hash": "e550f610b54f8541d9c48277cc5c8938",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/logo-greenpt-dark.svg": {
+    "mtime": 1787900657.3053648,
+    "seen": 1787900830.8214278,
+    "ast_hash": "95a1e2b22325784f8fd616b508aa3ec1",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/logo-greenpt.svg": {
+    "mtime": 1787900657.3063643,
+    "seen": 1787900830.8214293,
+    "ast_hash": "7ce5f5cfd72beebb75789c597ce4291d",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/logo.png": {
+    "mtime": 1787900657.31348,
+    "seen": 1787900830.8214304,
+    "ast_hash": "036e892fd1c2bd1bfb329ee7c3b1cd02",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/social-preview.png": {
+    "mtime": 1787900657.315528,
+    "seen": 1787900830.821432,
+    "ast_hash": "afeb113daf2e6aa6260af475ac5047a7",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/waitlist-banner-es.png": {
+    "mtime": 1787900657.31754,
+    "seen": 1787900830.8214333,
+    "ast_hash": "329d29850248f06083c9aaf37033bb72",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/waitlist-banner-ko.png": {
+    "mtime": 1787900657.3195918,
+    "seen": 1787900830.821435,
+    "ast_hash": "382b77997d73c537f0b6405d36795add",
+    "semantic_hash": ""
+  },
+  "ponytail/assets/waitlist-banner.png": {
+    "mtime": 1787900657.3205998,
+    "seen": 1787900830.8214364,
+    "ast_hash": "2c223c2bb087ce98b47ef2dee43c2d7c",
+    "semantic_hash": ""
+  }
+}
