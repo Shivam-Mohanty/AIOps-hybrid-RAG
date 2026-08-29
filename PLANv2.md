@@ -120,6 +120,170 @@ w_dense   = 0.2        w_dense   = 0.8
 * [ ] Export benchmark statistics to `results/benchmark_summary.json`.
 * [ ] Update `app.py` to include a "Research Metrics" tab with bar charts visualizing the benchmark improvements.
 
+Here is the complete implementation plan and prompt to hand directly to Google Antigravity to build the Next.js frontend for your **AIOps Diagnostic Assistant**.
+
+Save this text as **`FRONTEND_PLAN.md`** in your project root, and then prompt your agent with:
+
+> *"Please read `FRONTEND_PLAN.md` and scaffold and build the Next.js frontend application."*
+
+---
+
+# Phase 6 Frontend Implementation Plan: Next.js + Tailwind CSS AIOps Assistant
+
+## Objective
+Build a modern, enterprise-grade dark-mode web application in `frontend/` powered by Next.js 14/15, TypeScript, Tailwind CSS, Lucide icons, and Recharts. The UI will connect to the FastAPI backend (`http://localhost:8000`) and visually showcase the Adaptive Hybrid RAG engine as an interactive "Glass Box" tool.
+
+---
+
+## 1. Project Scaffolding
+
+1. Initialize Next.js project inside `frontend/`:
+   npx create-next-app@latest frontend --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm
+
+
+
+2. Install supporting UI libraries inside `frontend/`:
+
+cd frontend
+npm install lucide-react clsx tailwind-merge recharts react-markdown
+
+
+
+
+3. Update `main.py` in the root repository to ensure `CORSMiddleware` explicitly permits `http://localhost:3000`:
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "[http://127.0.0.1:3000](http://127.0.0.1:3000)"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+## 2. Design System & Theme Specifications
+
+* **Palette:** Deep Obsidian Dark Theme (`bg-[#0B0F19]`, card surfaces `bg-[#111827]/80` with subtle border glows `border-slate-800`).
+* **Accents:**
+* Lexical / Identifier Mode: Emerald green (`#10B981`)
+* Dense / Semantic Mode: Indigo / Cyan (`#6366F1` / `#06B6D4`)
+* Error & Warning badges: Rose / Amber (`#F43F5E` / `#F59E0B`)
+
+
+
+---
+
+## 3. Component Hierarchy (`frontend/src/components/`)
+
+### 1. `Header.tsx`
+
+* Top navigation bar with app logo and system status probe.
+* Queries `http://localhost:8000/health` on load to show a live green badge (`● API Connected`) or red badge (`○ Offline`).
+* Tab switcher: **⚡ Live Incident Investigation** vs **📊 Research & Benchmark Metrics**.
+
+### 2. `PresetBar.tsx`
+
+* Quick-access SRE incident buttons to immediately populate the search input:
+* 🏷️ `ERR_K8S_503 pod OOMKilled in namespace prod`
+* 🏷️ `Database connection timeout 0x80004005 in auth`
+* 🏷️ `High memory usage and CPU throttling causing latency`
+* 🏷️ `Microservice unable to process incoming HTTP requests`
+
+
+
+### 3. `GlassBoxRoutingCard.tsx` (Core Visual Differentiator)
+
+* Displays the real-time routing decision returned by `/api/v1/query`:
+* **Classification Pill:** `IDENTIFIER_HEAVY` (Green badge) vs `CONCEPTUAL` (Purple badge).
+* **Dual Weight Progress Gauge:** Visual split bar showing $w_{\text{lexical}}$ (e.g., 80%) vs $w_{\text{dense}}$ (e.g., 20%).
+* **Extracted Identifier Badges:** Renders any regex-extracted error codes, hex strings, or UUIDs as highlighted tags.
+
+
+
+### 4. `DiagnosticReportCard.tsx`
+
+* Renders the LLM-generated diagnostic output with Markdown styling.
+* Displays model provider tag (e.g., `qwen2.5:3b (Local SLM)` or `gemini-1.5-flash`) and an execution latency badge (e.g., `⚡ 124ms`).
+
+### 5. `LogEvidenceInspector.tsx`
+
+* Collapsible cards displaying the top-5 reranked log chunks.
+* Shows:
+* Cross-Encoder relevance score bar.
+* Source file badge and line numbers (e.g., `OpenStack_2k.log : Lines 142–147`).
+* Monospace log text container with syntax-highlighted error lines.
+
+
+
+### 6. `BenchmarkDashboard.tsx` (Tab 2)
+
+* Visualizes the empirical evaluation results from Phase 5:
+* **Top Metric Cards:**
+* Identifier Precision@1: **4.0% $\rightarrow$ 58.0%** (+1,350% Gain 🚀)
+* Identifier MRR@3: **0.040 $\rightarrow$ 0.603** (+0.563 Boost)
+* Overall Precision@1: **38.0% $\rightarrow$ 65.0%** (+71.0% Gain)
+
+
+* **Recharts Bar Chart:** Side-by-side comparison of *Dalali et al. Fixed Baseline (0.7/0.3)* vs *Proposed Adaptive Router*.
+
+
+
+---
+
+## 4. API Integration Layer (`frontend/src/lib/api.ts`)
+
+
+export interface QueryResponse {
+  query: string;
+  routing: {
+    query_type: 'IDENTIFIER_HEAVY' | 'CONCEPTUAL';
+    w_lexical: number;
+    w_dense: number;
+    extracted_identifiers: string[];
+  };
+  reranked_chunks: Array<{
+    chunk_id: string;
+    text: string;
+    file_path: string;
+    start_line: number;
+    end_line: number;
+    score: number;
+  }>;
+  diagnostic_output: string;
+  provider: string;
+  latency_ms?: number;
+}
+
+export async function runQuery(query: string): Promise<QueryResponse> {
+  const res = await fetch('http://localhost:8000/api/v1/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, top_k_fusion: 15, top_k_rerank: 5 }),
+  });
+  if (!res.ok) throw new Error('Query execution failed');
+  return res.json();
+}
+
+
+
+---
+
+## 5. Verification & Launch
+
+1. Start FastAPI backend:
+
+venv\Scripts\python -m uvicorn main:app --port 8000
+
+
+
+
+2. Start Next.js frontend:
+cd frontend && npm run dev
+
+
+
+3. Open `http://localhost:3000`, test preset clicks, verify weight meters transition smoothly, and confirm the Benchmark tab renders charts.
+
 ### Phase 6: Paper Writing & Publication (Days 18–21)
 * [ ] Draft paper structure using IEEE conference template.
 * [ ] Write **Introduction**, **Related Work** (citing Dalali et al., IEEE GAST 2026), **System Architecture**, **Evaluation**, and **Conclusion**.

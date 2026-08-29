@@ -117,3 +117,9 @@ desktop.ini
 */.ipynb_checkpoints/*
 
 ponytail/
+
+# Node.js & Next.js
+node_modules/
+.next/
+out/
+
