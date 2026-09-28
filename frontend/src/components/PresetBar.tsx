@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertCircle, KeyRound, Cpu, ServerCrash, Sparkles } from "lucide-react";
+import { AlertCircle, KeyRound, Cpu, ServerCrash } from "lucide-react";
 
 export interface PresetItem {
   id: string;
@@ -32,7 +32,7 @@ export const PRESET_QUERIES: PresetItem[] = [
   {
     id: "mem_spike",
     label: "Memory & CPU Throttle",
-    tag: "Conceptual",
+    tag: "CONCEPTUAL",
     type: "CONCEPTUAL",
     icon: Cpu,
     query: "High memory usage and CPU throttling causing severe latency spikes",
@@ -40,7 +40,7 @@ export const PRESET_QUERIES: PresetItem[] = [
   {
     id: "http_failure",
     label: "HTTP Thread Exhaustion",
-    tag: "Conceptual",
+    tag: "CONCEPTUAL",
     type: "CONCEPTUAL",
     icon: ServerCrash,
     query: "Microservice unable to process incoming HTTP requests due to worker thread pool exhaustion",
@@ -60,17 +60,17 @@ export const PresetBar: React.FC<PresetBarProps> = ({
 }) => {
   return (
     <div className="w-full">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-          <span>SRE Incident Investigation Presets:</span>
+      <div className="mb-2.5 flex items-center justify-between font-mono text-[11px]">
+        <span className="flex items-center gap-2 text-white/70 tracking-wider">
+          <span className="text-white">◆</span>
+          <span>SRE INCIDENT PRESETS // SELECT TO TEST DYNAMIC ROUTING</span>
         </span>
-        <span className="text-[11px] text-slate-500">
-          Click any incident to test adaptive routing
+        <span className="text-white/40 hidden sm:inline">
+          [AUTO_CLASSIFY_ON_SELECT]
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 font-mono">
         {PRESET_QUERIES.map((preset) => {
           const Icon = preset.icon;
           const isIdentifier = preset.type === "IDENTIFIER_HEAVY";
@@ -81,40 +81,44 @@ export const PresetBar: React.FC<PresetBarProps> = ({
               key={preset.id}
               onClick={() => onSelectPreset(preset)}
               disabled={disabled}
-              className={`group flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
+              className={`group relative flex items-start gap-2.5 border p-3 text-left transition-all ${
                 isSelected
-                  ? isIdentifier
-                    ? "border-emerald-500 bg-emerald-950/40 shadow-lg shadow-emerald-500/10"
-                    : "border-indigo-500 bg-indigo-950/40 shadow-lg shadow-indigo-500/10"
-                  : "border-slate-800 bg-[#111827]/70 hover:border-slate-700 hover:bg-[#111827]"
-              } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
+                  ? "border-white bg-white/10 shadow-lg text-white"
+                  : "border-white/15 bg-black/70 hover:border-white/40 hover:bg-white/5 text-neutral-300"
+              } ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
             >
+              {/* Corner reticle on hover */}
+              <span className="absolute -top-0.5 -left-0.5 w-1.5 h-1.5 border-t border-l border-white opacity-0 group-hover:opacity-100 transition-opacity" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 border-b border-r border-white opacity-0 group-hover:opacity-100 transition-opacity" />
+
               <div
-                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                  isIdentifier
-                    ? "bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20"
-                    : "bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500/20"
+                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border ${
+                  isSelected
+                    ? "border-white bg-white text-black"
+                    : isIdentifier
+                    ? "border-emerald-500/40 text-emerald-400 bg-emerald-950/20"
+                    : "border-white/20 text-white/80 bg-white/5"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5" />
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-xs font-semibold text-slate-200 group-hover:text-white truncate">
+                  <span className="text-xs font-semibold text-white tracking-wide truncate">
                     {preset.label}
                   </span>
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-mono font-medium ${
+                    className={`px-1.5 py-0.2 text-[9px] border tracking-wider font-mono ${
                       isIdentifier
-                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/20"
-                        : "bg-indigo-500/15 text-indigo-300 border border-indigo-500/20"
+                        ? "border-emerald-500/40 text-emerald-300 bg-emerald-950/30"
+                        : "border-white/20 text-white/70 bg-white/5"
                     }`}
                   >
                     {preset.tag}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed font-sans">
+                <p className="text-[10px] text-neutral-400 line-clamp-2 leading-relaxed">
                   {preset.query}
                 </p>
               </div>

@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
-  ShieldAlert,
-  Activity,
   SlidersHorizontal,
   RefreshCw,
   Zap,
   BarChart3,
+  ChevronLeft,
 } from "lucide-react";
 import { HealthResponse } from "@/lib/api";
 
@@ -43,85 +43,86 @@ export const Header: React.FC<HeaderProps> = ({
   const isOnline = health?.status === "ok" && health?.pipeline_ready;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-[#0B0F19]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-white/20 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* Brand & Title */}
+        {/* Brand & Home link */}
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 p-0.5 shadow-lg shadow-indigo-500/20">
-            <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#0B0F19]">
-              <ShieldAlert className="h-5 w-5 text-cyan-400" />
-            </div>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
-                AIOps <span className="bg-gradient-to-r from-cyan-400 via-indigo-300 to-emerald-400 bg-clip-text text-transparent">Adaptive RAG</span>
-              </h1>
-              <span className="hidden rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-xs font-semibold text-indigo-300 sm:inline-block">
-                Glass-Box Engine
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 hidden sm:block">
-              Dynamic Query Routing • Min-Max Score Fusion • Cross-Encoder Reranking
-            </p>
+          <Link
+            href="/"
+            className="flex items-center gap-1.5 text-[11px] font-mono text-white/50 hover:text-white transition-colors border border-white/20 px-2 py-1 hover:border-white/50"
+            title="Return to Landing Page"
+          >
+            <ChevronLeft className="h-3 w-3" />
+            <span className="hidden sm:inline">ROOT</span>
+          </Link>
+
+          <div className="flex items-center gap-2 lg:gap-3">
+            <Link
+              href="/"
+              className="font-mono text-white text-lg lg:text-xl font-bold tracking-widest italic transform -skew-x-12 hover:opacity-80 transition-opacity"
+            >
+              AIOps
+            </Link>
+            <div className="h-3.5 w-px bg-white/40"></div>
+            <span className="text-white/60 text-[9px] lg:text-[10px] font-mono tracking-wider">
+              DIAGNOSTIC CONSOLE
+            </span>
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1">
+        {/* Tab Navigation - ASCII Terminal Style */}
+        <div className="flex items-center gap-2">
           <button
             onClick={() => onTabChange("live")}
-            className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider transition-all cursor-pointer ${
               activeTab === "live"
-                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-black font-bold shadow-sm"
+                : "border border-white/20 text-white/60 hover:text-white hover:border-white/40 bg-black/40"
             }`}
           >
-            <Zap className="h-3.5 w-3.5 text-cyan-300" />
-            <span>Live Investigation</span>
+            <Zap className="h-3 w-3" />
+            <span>01 // LIVE.DIAGNOSIS</span>
           </button>
           <button
             onClick={() => onTabChange("benchmark")}
-            className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono tracking-wider transition-all cursor-pointer ${
               activeTab === "benchmark"
-                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/30"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-black font-bold shadow-sm"
+                : "border border-white/20 text-white/60 hover:text-white hover:border-white/40 bg-black/40"
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5 text-emerald-300" />
-            <span>Research & Benchmarks</span>
+            <BarChart3 className="h-3 w-3" />
+            <span>02 // BENCHMARKS</span>
           </button>
         </div>
 
         {/* Status & Controls */}
         <div className="flex items-center gap-2">
-          {/* Health status pill */}
+          {/* Health status telemetry pill */}
           <div
-            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
+            className={`flex items-center gap-2 border px-2.5 py-1 text-[11px] font-mono tracking-wider ${
               isOnline
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-400"
+                ? "border-emerald-500/40 bg-emerald-950/20 text-emerald-400"
+                : "border-rose-500/40 bg-rose-950/20 text-rose-400"
             }`}
           >
             <span
-              className={`h-2 w-2 rounded-full ${
-                isOnline
-                  ? "bg-emerald-400 animate-pulse"
-                  : "bg-rose-400"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isOnline ? "bg-emerald-400 animate-pulse" : "bg-rose-400"
               }`}
             />
             <span className="hidden sm:inline">
-              {isOnline ? "FastAPI Connected" : "API Offline"}
+              {isOnline ? "SYS.ONLINE" : "SYS.OFFLINE"}
             </span>
             <button
               onClick={onRefreshHealth}
               disabled={isCheckingHealth}
               title="Refresh connection status"
-              className="ml-1 hover:text-white"
+              className="ml-0.5 hover:text-white cursor-pointer"
             >
               <RefreshCw
-                className={`h-3 w-3 ${
-                  isCheckingHealth ? "animate-spin text-slate-300" : "text-slate-400"
+                className={`h-2.5 w-2.5 ${
+                  isCheckingHealth ? "animate-spin text-white" : "text-white/50"
                 }`}
               />
             </button>
@@ -130,36 +131,36 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Settings button */}
           <button
             onClick={() => setShowSettings(!showSettings)}
-            className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+            className="flex items-center gap-1.5 border border-white/20 bg-black/60 px-2.5 py-1 text-[11px] font-mono text-white/80 hover:border-white hover:text-white transition-colors cursor-pointer"
             title="Retrieval Configuration"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-400" />
-            <span className="hidden md:inline">Config</span>
+            <SlidersHorizontal className="h-3 w-3 text-white/60" />
+            <span className="hidden md:inline">CONFIG</span>
           </button>
         </div>
       </div>
 
       {/* Settings Dropdown Drawer */}
       {showSettings && (
-        <div className="border-t border-slate-800 bg-[#0F172A] px-4 py-4 sm:px-6">
-          <div className="mx-auto max-w-7xl grid gap-4 sm:grid-cols-3">
+        <div className="border-t border-white/20 bg-black/95 px-4 py-4 sm:px-6">
+          <div className="mx-auto max-w-7xl grid gap-4 sm:grid-cols-3 font-mono">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
-                FastAPI Base URL
+              <label className="block text-[11px] font-mono text-white/70 mb-1 tracking-wider">
+                ◆ FASTAPI BASE URL
               </label>
               <input
                 type="text"
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
-                className="w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full border border-white/20 bg-black px-3 py-1.5 text-xs text-white placeholder-white/40 focus:border-white focus:outline-none"
                 placeholder="http://localhost:8000"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium text-slate-300 mb-1">
-                <span>Top-K Fusion Candidates</span>
-                <span className="text-cyan-400 font-mono">{topKFusion}</span>
+              <div className="flex justify-between text-[11px] font-mono text-white/70 mb-1 tracking-wider">
+                <span>◆ TOP-K FUSION CANDIDATES</span>
+                <span className="text-white font-bold">{topKFusion}</span>
               </div>
               <input
                 type="range"
@@ -167,17 +168,17 @@ export const Header: React.FC<HeaderProps> = ({
                 max={30}
                 value={topKFusion}
                 onChange={(e) => setTopKFusion(Number(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer"
+                className="w-full accent-white cursor-pointer"
               />
-              <span className="text-[10px] text-slate-400">
-                Candidates combined from FAISS + BM25
+              <span className="text-[9px] text-white/40">
+                FAISS Dense + BM25 Lexical pool
               </span>
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium text-slate-300 mb-1">
-                <span>Top-K Rerank Chunks</span>
-                <span className="text-emerald-400 font-mono">{topKRerank}</span>
+              <div className="flex justify-between text-[11px] font-mono text-white/70 mb-1 tracking-wider">
+                <span>◆ TOP-K RERANK CHUNKS</span>
+                <span className="text-white font-bold">{topKRerank}</span>
               </div>
               <input
                 type="range"
@@ -185,10 +186,10 @@ export const Header: React.FC<HeaderProps> = ({
                 max={10}
                 value={topKRerank}
                 onChange={(e) => setTopKRerank(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer"
+                className="w-full accent-white cursor-pointer"
               />
-              <span className="text-[10px] text-slate-400">
-                Log chunks passed to LLM synthesizer
+              <span className="text-[9px] text-white/40">
+                Neural Cross-Encoder top passages
               </span>
             </div>
           </div>

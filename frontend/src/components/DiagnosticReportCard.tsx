@@ -3,12 +3,10 @@
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import {
-  FileText,
   Copy,
   Check,
   BrainCircuit,
-  TerminalSquare,
-  Sparkles,
+  Terminal,
 } from "lucide-react";
 
 interface DiagnosticReportCardProps {
@@ -31,42 +29,48 @@ export const DiagnosticReportCard: React.FC<DiagnosticReportCardProps> = ({
   };
 
   return (
-    <div className="w-full rounded-2xl border border-slate-800 bg-[#111827]/90 p-5 shadow-xl backdrop-blur-md">
+    <div className="w-full border border-white/20 bg-black/80 p-5 backdrop-blur-md font-mono relative">
+      {/* Corner bracket accents */}
+      <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-white/40" />
+      <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-white/40" />
+      <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-white/40" />
+      <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-white/40" />
+
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-400">
-            <BrainCircuit className="h-5 w-5" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center border border-white/30 bg-white/5 text-white">
+            <BrainCircuit className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              Diagnostic Synthesis & Root Cause Analysis
+            <h2 className="text-sm font-bold text-white tracking-wider flex items-center gap-2">
+              ◆ ROOT.CAUSE.ANALYSIS // SYNTHESIS REPORT
             </h2>
-            <p className="text-xs text-slate-400">
-              Grounded multi-source root cause determination & remediation instructions
+            <p className="text-[11px] text-neutral-400 tracking-wide mt-0.5">
+              Grounded multi-source incident synthesis & operational remediation guide
             </p>
           </div>
         </div>
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900/80 px-2.5 py-1 text-xs font-mono text-slate-300">
-            <TerminalSquare className="h-3.5 w-3.5 text-cyan-400" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 border border-white/20 bg-black px-2.5 py-1 text-xs text-neutral-300">
+            <Terminal className="h-3 w-3 text-white/60" />
             <span>{provider}</span>
           </span>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 hover:text-white"
+            className="flex items-center gap-1.5 border border-white px-3 py-1 text-xs text-white hover:bg-white hover:text-black transition-colors cursor-pointer tracking-wider"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-emerald-400">Copied!</span>
+                <Check className="h-3 w-3 text-emerald-400" />
+                <span className="text-emerald-400">COPIED</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-slate-400" />
-                <span>Copy Report</span>
+                <Copy className="h-3 w-3" />
+                <span>[ COPY REPORT ]</span>
               </>
             )}
           </button>
@@ -74,19 +78,19 @@ export const DiagnosticReportCard: React.FC<DiagnosticReportCardProps> = ({
       </div>
 
       {/* Markdown Content Area */}
-      <div className="mt-4 rounded-xl border border-slate-800/60 bg-slate-900/40 p-5 font-sans leading-relaxed text-slate-200">
-        <div className="prose prose-invert max-w-none prose-headings:font-bold prose-headings:text-white prose-h1:text-lg prose-h2:text-base prose-h3:text-sm prose-p:text-xs sm:prose-p:text-sm prose-p:text-slate-300 prose-code:text-emerald-300 prose-code:bg-slate-800/80 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-xs prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800 prose-ul:text-xs sm:prose-ul:text-sm prose-li:text-slate-300 prose-strong:text-cyan-300">
+      <div className="mt-4 border border-white/10 bg-black/90 p-5 text-neutral-200 leading-relaxed font-sans">
+        <div className="prose prose-invert max-w-none prose-headings:font-mono prose-headings:font-bold prose-headings:text-white prose-h1:text-base prose-h2:text-sm prose-h3:text-xs prose-p:text-xs sm:prose-p:text-sm prose-p:text-neutral-300 prose-code:text-emerald-300 prose-code:bg-white/5 prose-code:border prose-code:border-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-pre:bg-black prose-pre:border prose-pre:border-white/20 prose-ul:text-xs sm:prose-ul:text-sm prose-li:text-neutral-300 prose-strong:text-white">
           <ReactMarkdown>{diagnosticOutput}</ReactMarkdown>
         </div>
       </div>
 
       {/* Footer Info */}
-      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
-        <span className="flex items-center gap-1">
-          <Sparkles className="h-3 w-3 text-cyan-400" />
-          Cross-Encoder Re-ranked context verified
+      <div className="mt-3 flex items-center justify-between text-[11px] text-neutral-500 font-mono tracking-wider">
+        <span className="flex items-center gap-1.5">
+          <span className="text-white/60">◆</span>
+          <span>CROSS-ENCODER GROUNDED CONTEXT</span>
         </span>
-        <span className="font-mono">Synthesis Latency: {latencyMs}ms</span>
+        <span>LATENCY: {latencyMs}ms</span>
       </div>
     </div>
   );

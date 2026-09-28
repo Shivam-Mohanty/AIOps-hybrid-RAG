@@ -6,8 +6,6 @@ import {
   ChevronDown,
   ChevronUp,
   FileCode,
-  CheckCircle2,
-  ExternalLink,
   Layers,
 } from "lucide-react";
 import { ChunkInfo } from "@/lib/api";
@@ -64,13 +62,13 @@ export const LogEvidenceInspector: React.FC<LogEvidenceInspectorProps> = ({
           return (
             <div
               key={idx}
-              className={`flex items-start gap-3 px-2 py-0.5 rounded transition-colors ${
+              className={`flex items-start gap-3 px-2 py-0.5 transition-colors ${
                 isErrorLine
                   ? "bg-rose-500/10 text-rose-300 font-medium"
-                  : "text-slate-300 hover:bg-slate-800/40"
+                  : "text-neutral-300 hover:bg-white/5"
               }`}
             >
-              <span className="select-none text-[11px] text-slate-600 font-mono shrink-0">
+              <span className="select-none text-[11px] text-neutral-600 font-mono shrink-0">
                 {formatLineNumber(currentLineNum)}
               </span>
               <span className="break-all whitespace-pre-wrap flex-1">{line}</span>
@@ -83,107 +81,109 @@ export const LogEvidenceInspector: React.FC<LogEvidenceInspectorProps> = ({
 
   if (!chunks || chunks.length === 0) {
     return (
-      <div className="w-full rounded-2xl border border-slate-800 bg-[#111827]/70 p-6 text-center text-slate-400">
-        <FileText className="mx-auto h-8 w-8 text-slate-600 mb-2" />
-        <p className="text-sm">No log evidence retrieved yet. Submit a diagnostic query above.</p>
+      <div className="w-full border border-white/20 bg-black/80 p-6 text-center text-neutral-400 font-mono">
+        <FileText className="mx-auto h-8 w-8 text-neutral-600 mb-2" />
+        <p className="text-xs tracking-wider">
+          NO LOG EVIDENCE RETRIEVED // SUBMIT A DIAGNOSTIC QUERY ABOVE
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="w-full rounded-2xl border border-slate-800 bg-[#111827]/90 p-5 shadow-xl backdrop-blur-md">
+    <div className="w-full border border-white/20 bg-black/80 p-5 backdrop-blur-md font-mono relative">
+      {/* Corner bracket accents */}
+      <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-white/40" />
+      <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-white/40" />
+      <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-white/40" />
+      <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-white/40" />
+
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 text-emerald-400">
-            <Layers className="h-5 w-5" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center border border-white/30 bg-white/5 text-white">
+            <Layers className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              Retrieved Log Evidence
-              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-300">
-                Top-{chunks.length} Reranked
-              </span>
+            <h2 className="text-sm font-bold text-white tracking-wider flex items-center gap-2">
+              ◆ RETRIEVED.LOG.EVIDENCE // TOP-{chunks.length} PASSAGES
             </h2>
-            <p className="text-xs text-slate-400">
-              Ranked candidates scored by <code className="text-cyan-300 font-mono text-[11px]">ms-marco-MiniLM-L-6-v2</code> Cross-Encoder
+            <p className="text-[11px] text-neutral-400 tracking-wide mt-0.5">
+              Ranked candidates scored by <code className="text-white border border-white/20 px-1 py-0.2 bg-white/5 text-[10px]">ms-marco-MiniLM-L-6-v2</code> Cross-Encoder
             </p>
           </div>
         </div>
 
         {/* Expand / Collapse buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-xs">
           <button
             onClick={expandAll}
-            className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800/60 transition-colors"
+            className="border border-white/20 bg-black px-2.5 py-1 text-neutral-300 hover:text-white hover:border-white transition-colors cursor-pointer"
           >
-            Expand All
+            [ EXPAND ALL ]
           </button>
           <button
             onClick={collapseAll}
-            className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800/60 transition-colors"
+            className="border border-white/20 bg-black px-2.5 py-1 text-neutral-300 hover:text-white hover:border-white transition-colors cursor-pointer"
           >
-            Collapse All
+            [ COLLAPSE ALL ]
           </button>
         </div>
       </div>
 
       {/* Chunk List */}
-      <div className="mt-4 space-y-3">
+      <div className="mt-4 space-y-2.5">
         {chunks.map((chunk, idx) => {
           const isExpanded = !!expandedIndices[idx];
-          // Cross-encoder score normalized percentage for visual bar (score typically ranges from -10 to +10 or 0-1)
-          const normalizedScore = Math.max(0, Math.min(1, chunk.score > 1 ? chunk.score / 10 : (chunk.score + 5) / 10));
-          const scorePercent = Math.round(normalizedScore * 100);
 
           return (
             <div
               key={idx}
-              className={`rounded-xl border transition-all ${
+              className={`border transition-all ${
                 isExpanded
-                  ? "border-slate-700 bg-slate-900/90 shadow-md"
-                  : "border-slate-800/80 bg-slate-900/40 hover:border-slate-700"
+                  ? "border-white/20 bg-black/90 shadow-md"
+                  : "border-white/10 bg-black/60 hover:border-white/20"
               }`}
             >
               {/* Accordion Trigger Header */}
               <button
                 onClick={() => toggleExpand(idx)}
-                className="w-full flex items-center justify-between p-3.5 text-left cursor-pointer transition-colors"
+                className="w-full flex items-center justify-between p-3 text-left cursor-pointer transition-colors"
               >
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-500/10 font-mono text-xs font-bold text-indigo-400 border border-indigo-500/20">
+                  <span className="flex h-5 w-5 items-center justify-center border border-white/30 text-[10px] font-bold text-white bg-white/5">
                     #{idx + 1}
                   </span>
-                  <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-200">
-                    <FileCode className="h-3.5 w-3.5 text-cyan-400" />
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <FileCode className="h-3.5 w-3.5 text-neutral-400" />
                     <span>{chunk.file_path || "raw_logs.log"}</span>
                   </div>
-                  <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-400">
-                    Lines {chunk.start_line}–{chunk.end_line}
+                  <span className="border border-white/10 bg-white/5 px-1.5 py-0.2 text-[10px] text-neutral-400">
+                    L{chunk.start_line}–L{chunk.end_line}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  {/* Relevancy Score Meter */}
-                  <div className="hidden sm:flex items-center gap-2">
-                    <span className="text-[11px] text-slate-400">Rerank Score:</span>
-                    <span className="font-mono text-xs font-bold text-emerald-400">
+                  {/* Relevancy Score */}
+                  <div className="hidden sm:flex items-center gap-2 text-xs">
+                    <span className="text-[11px] text-neutral-400 tracking-wider">RERANK SCORE:</span>
+                    <span className="font-bold text-emerald-400">
                       {chunk.score.toFixed(4)}
                     </span>
                   </div>
 
                   {isExpanded ? (
-                    <ChevronUp className="h-4 w-4 text-slate-400" />
+                    <ChevronUp className="h-4 w-4 text-neutral-400" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-slate-400" />
+                    <ChevronDown className="h-4 w-4 text-neutral-400" />
                   )}
                 </div>
               </button>
 
               {/* Accordion Body */}
               {isExpanded && (
-                <div className="border-t border-slate-800 px-3.5 py-3 bg-[#0B0F19]/90 rounded-b-xl">
-                  <div className="overflow-x-auto rounded-lg bg-slate-950 p-3 border border-slate-850">
+                <div className="border-t border-white/10 p-3 bg-black/95">
+                  <div className="overflow-x-auto border border-white/10 bg-black p-3">
                     {renderLogLines(chunk.text, chunk.start_line)}
                   </div>
                 </div>

@@ -9,7 +9,6 @@ import {
   Target,
   FileCheck2,
   BookOpen,
-  Info,
 } from "lucide-react";
 import {
   BarChart,
@@ -20,7 +19,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
 } from "recharts";
 import { BenchmarkSummaryData, getBenchmarkSummary } from "@/lib/api";
 
@@ -69,33 +67,38 @@ export const BenchmarkDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-mono">
       {/* Intro Header */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111827]/90 p-6 shadow-xl backdrop-blur-md">
+      <div className="border border-white/20 bg-black/80 p-6 backdrop-blur-md relative">
+        <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-white/40" />
+        <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-white/40" />
+        <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-white/40" />
+        <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-white/40" />
+
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400">
-                IEEE Benchmark Study
+              <span className="border border-white/30 bg-white/10 px-2 py-0.5 text-xs font-semibold text-white tracking-wider">
+                IEEE BENCHMARK STUDY
               </span>
-              <span className="text-xs text-slate-500">
-                Evaluated across 100 Ground-Truth AIOps Queries
+              <span className="text-xs text-neutral-400">
+                // 100 Ground-Truth AIOps Queries Evaluated
               </span>
             </div>
-            <h2 className="text-xl font-bold text-white sm:text-2xl">
-              Empirical Performance & Research Benchmarks
+            <h2 className="text-xl font-bold text-white tracking-wider sm:text-2xl">
+              EMPIRICAL EVALUATION & LATENCY BENCHMARKS
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
-              Comparative empirical evaluation pitting the <strong>Proposed Adaptive Hybrid RAG Router</strong> against the <strong>Dalali et al. (IEEE GAST 2026) Fixed Hybrid Baseline</strong> (0.7 Semantic / 0.3 Lexical).
+            <p className="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed font-sans">
+              Comparative benchmark evaluating the <strong>Proposed Adaptive Hybrid RAG Router</strong> against the <strong>Dalali et al. (IEEE GAST 2026) Fixed Hybrid Baseline</strong> (0.7 Semantic / 0.3 Lexical).
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-right">
-            <span className="text-[11px] text-slate-400 block">Evaluation Dataset</span>
-            <span className="font-mono text-sm font-bold text-cyan-300">
-              {benchmarkData.total_queries_evaluated} Incidents
+          <div className="border border-white/15 bg-black p-3 text-right">
+            <span className="text-[11px] text-neutral-400 block tracking-wider">EVALUATION DATASET</span>
+            <span className="font-mono text-sm font-bold text-white">
+              {benchmarkData.total_queries_evaluated} INCIDENTS
             </span>
-            <span className="text-[10px] text-slate-500 block">50 Identifiers / 50 Conceptual</span>
+            <span className="text-[10px] text-neutral-500 block">50 Identifiers / 50 Conceptual</span>
           </div>
         </div>
       </div>
@@ -103,129 +106,129 @@ export const BenchmarkDashboard: React.FC = () => {
       {/* Top 4 Key Metric Highlight Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Card 1: Identifier Precision Gain */}
-        <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-slate-900/80 to-[#111827] p-5 shadow-lg shadow-emerald-500/5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-semibold text-emerald-400">Identifier Precision@1</span>
+        <div className="border border-white/15 bg-black/80 p-5 relative group hover:border-white/30 transition-colors">
+          <div className="flex items-center justify-between text-neutral-400 mb-2">
+            <span className="text-xs font-semibold text-emerald-400 tracking-wider">IDENTIFIER P@1</span>
             <Award className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black font-mono text-white">
+            <span className="text-2xl font-black text-white">
               {(adaptive.identifier_heavy.precision_at_1 * 100).toFixed(0)}%
             </span>
-            <span className="text-xs text-slate-500 line-through">
+            <span className="text-xs text-neutral-500 line-through">
               {(baseline.identifier_heavy.precision_at_1 * 100).toFixed(0)}%
             </span>
           </div>
           <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
             <TrendingUp className="h-3.5 w-3.5" />
-            <span>+{improvements.identifier_heavy_precision_at_1_gain_pct.toFixed(0)}% Gain 🚀</span>
+            <span>+{improvements.identifier_heavy_precision_at_1_gain_pct.toFixed(0)}% GAIN</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
-            Exact match BM25 boosting eliminates vector drift
+          <span className="text-[10px] text-neutral-400 mt-1 block">
+            BM25 exact token lock eliminates vector drift
           </span>
         </div>
 
         {/* Card 2: Identifier MRR Gain */}
-        <div className="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/30 via-slate-900/80 to-[#111827] p-5 shadow-lg shadow-indigo-500/5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-semibold text-indigo-400">Identifier MRR@3</span>
-            <Target className="h-4 w-4 text-indigo-400" />
+        <div className="border border-white/15 bg-black/80 p-5 relative group hover:border-white/30 transition-colors">
+          <div className="flex items-center justify-between text-neutral-400 mb-2">
+            <span className="text-xs font-semibold text-white tracking-wider">IDENTIFIER MRR@3</span>
+            <Target className="h-4 w-4 text-white" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black font-mono text-white">
+            <span className="text-2xl font-black text-white">
               {adaptive.identifier_heavy.mrr_at_3.toFixed(3)}
             </span>
-            <span className="text-xs text-slate-500 line-through">
+            <span className="text-xs text-neutral-500 line-through">
               {baseline.identifier_heavy.mrr_at_3.toFixed(3)}
             </span>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-300">
+          <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-white">
             <TrendingUp className="h-3.5 w-3.5" />
-            <span>+{(adaptive.identifier_heavy.mrr_at_3 - baseline.identifier_heavy.mrr_at_3).toFixed(3)} Reciprocal Rank</span>
+            <span>+{(adaptive.identifier_heavy.mrr_at_3 - baseline.identifier_heavy.mrr_at_3).toFixed(3)} MRR</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[10px] text-neutral-400 mt-1 block">
             Mean reciprocal rank over top-3 candidates
           </span>
         </div>
 
         {/* Card 3: Overall Precision@1 */}
-        <div className="rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-950/30 via-slate-900/80 to-[#111827] p-5 shadow-lg shadow-cyan-500/5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-semibold text-cyan-400">Overall Precision@1</span>
-            <FileCheck2 className="h-4 w-4 text-cyan-400" />
+        <div className="border border-white/15 bg-black/80 p-5 relative group hover:border-white/30 transition-colors">
+          <div className="flex items-center justify-between text-neutral-400 mb-2">
+            <span className="text-xs font-semibold text-white tracking-wider">OVERALL P@1</span>
+            <FileCheck2 className="h-4 w-4 text-white" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black font-mono text-white">
+            <span className="text-2xl font-black text-white">
               {(adaptive.overall.precision_at_1 * 100).toFixed(0)}%
             </span>
-            <span className="text-xs text-slate-500 line-through">
+            <span className="text-xs text-neutral-500 line-through">
               {(baseline.overall.precision_at_1 * 100).toFixed(0)}%
             </span>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+          <div className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-white">
             <TrendingUp className="h-3.5 w-3.5" />
-            <span>+{improvements.overall_precision_at_1_gain_pct.toFixed(1)}% Improvement</span>
+            <span>+{improvements.overall_precision_at_1_gain_pct.toFixed(1)}% IMPROVEMENT</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[10px] text-neutral-400 mt-1 block">
             Macro average across all 100 evaluation queries
           </span>
         </div>
 
         {/* Card 4: p95 Tail Latency */}
-        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-950/30 via-slate-900/80 to-[#111827] p-5 shadow-lg shadow-amber-500/5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-semibold text-amber-400">Adaptive p95 Latency</span>
-            <Zap className="h-4 w-4 text-amber-400" />
+        <div className="border border-white/15 bg-black/80 p-5 relative group hover:border-white/30 transition-colors">
+          <div className="flex items-center justify-between text-neutral-400 mb-2">
+            <span className="text-xs font-semibold text-white tracking-wider">ADAPTIVE P95</span>
+            <Zap className="h-4 w-4 text-white" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black font-mono text-white">
+            <span className="text-2xl font-black text-white">
               {adaptive.overall.p95_latency_ms.toFixed(0)}
             </span>
-            <span className="text-xs text-slate-400 font-sans">ms</span>
+            <span className="text-xs text-neutral-400">ms</span>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-xs font-medium text-amber-300">
-            <span>Includes Cross-Encoder Neural Rerank</span>
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-neutral-300">
+            <span>INCLUDES NEURAL CROSS-ENCODER</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[10px] text-neutral-400 mt-1 block">
             Measured with full warmup-adjusted timer
           </span>
         </div>
       </div>
 
       {/* Chart Section */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111827]/90 p-6 shadow-xl backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-4">
+      <div className="border border-white/20 bg-black/80 p-6 backdrop-blur-md relative">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-white/10 pb-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-indigo-400" />
-              Empirical Evaluation: Baseline vs. Adaptive Router
+            <h3 className="text-sm font-bold text-white tracking-wider flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-white" />
+              ◆ EMPIRICAL EVALUATION: BASELINE VS. ADAPTIVE ROUTER
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400 mt-0.5">
               Comparative benchmark across query archetypes (Identifier-Heavy vs Conceptual vs Overall)
             </p>
           </div>
 
           {/* Metric Selector Toggle */}
-          <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 p-1">
+          <div className="flex items-center gap-1 border border-white/20 bg-black p-1">
             <button
               onClick={() => setActiveMetricView("precision")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`px-3 py-1 text-xs tracking-wider transition-all cursor-pointer ${
                 activeMetricView === "precision"
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white text-black font-bold"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
-              Precision@1 (%)
+              PRECISION@1 (%)
             </button>
             <button
               onClick={() => setActiveMetricView("mrr")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`px-3 py-1 text-xs tracking-wider transition-all cursor-pointer ${
                 activeMetricView === "mrr"
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white text-black font-bold"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
-              MRR@3 Score
+              MRR@3 SCORE
             </button>
           </div>
         </div>
@@ -237,88 +240,90 @@ export const BenchmarkDashboard: React.FC = () => {
               data={activeMetricView === "precision" ? precisionData : mrrData}
               margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="category" stroke="#94a3b8" fontSize={12} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
+              <XAxis dataKey="category" stroke="#737373" fontSize={11} tickLine={false} fontFamily="monospace" />
               <YAxis
-                stroke="#94a3b8"
-                fontSize={12}
+                stroke="#737373"
+                fontSize={11}
                 tickLine={false}
+                fontFamily="monospace"
                 domain={activeMetricView === "precision" ? [0, 100] : [0, 1.0]}
                 unit={activeMetricView === "precision" ? "%" : ""}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0f172a",
-                  borderColor: "#334155",
-                  borderRadius: "8px",
-                  fontSize: "12px",
-                  color: "#f8fafc",
+                  backgroundColor: "#000000",
+                  borderColor: "#404040",
+                  borderRadius: "0px",
+                  fontSize: "11px",
+                  fontFamily: "monospace",
+                  color: "#ffffff",
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
-              <Bar dataKey="Baseline" fill="#64748b" radius={[4, 4, 0, 0]} name="Dalali et al. Fixed Baseline" />
-              <Bar dataKey="Adaptive" fill="#10b981" radius={[4, 4, 0, 0]} name="Our Adaptive Router (Dynamic)" />
+              <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "monospace", paddingTop: "10px" }} />
+              <Bar dataKey="Baseline" fill="#525252" radius={[0, 0, 0, 0]} name="Dalali et al. Fixed Baseline" />
+              <Bar dataKey="Adaptive" fill="#ffffff" radius={[0, 0, 0, 0]} name="Our Adaptive Router (Dynamic)" />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Full Empirical Evaluation Table */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111827]/90 p-6 shadow-xl backdrop-blur-md">
+      <div className="border border-white/20 bg-black/80 p-6 backdrop-blur-md relative">
         <div className="mb-4">
-          <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-cyan-400" />
-            Empirical Results Matrix
+          <h3 className="text-sm font-bold text-white tracking-wider flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-white" />
+            ◆ EMPIRICAL RESULTS MATRIX
           </h3>
-          <p className="text-xs text-slate-400">
-            Standardized evaluation metrics across 100 queries
+          <p className="text-xs text-neutral-400 mt-0.5">
+            Standardized evaluation metrics across 100 incident traces
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-white/10">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-900/80 text-slate-400 uppercase tracking-wider font-mono text-[11px]">
+            <thead className="border-b border-white/15 bg-white/5 text-neutral-400 uppercase tracking-wider text-[10px]">
               <tr>
-                <th className="px-4 py-3">Query Archetype</th>
-                <th className="px-4 py-3">Baseline P@1</th>
-                <th className="px-4 py-3 text-emerald-400">Adaptive P@1</th>
-                <th className="px-4 py-3">Baseline MRR@3</th>
-                <th className="px-4 py-3 text-cyan-400">Adaptive MRR@3</th>
-                <th className="px-4 py-3">p95 Latency</th>
+                <th className="px-4 py-2.5">QUERY ARCHETYPE</th>
+                <th className="px-4 py-2.5">BASELINE P@1</th>
+                <th className="px-4 py-2.5 text-white">ADAPTIVE P@1</th>
+                <th className="px-4 py-2.5">BASELINE MRR@3</th>
+                <th className="px-4 py-2.5 text-white">ADAPTIVE MRR@3</th>
+                <th className="px-4 py-2.5">P95 LATENCY</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 font-mono text-slate-300">
-              <tr className="hover:bg-slate-800/30 transition-colors">
-                <td className="px-4 py-3 font-sans font-medium text-slate-200">
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 mr-2"></span>
+            <tbody className="divide-y divide-white/10 text-neutral-300">
+              <tr className="hover:bg-white/5 transition-colors">
+                <td className="px-4 py-3 font-semibold text-white">
+                  <span className="inline-block w-1.5 h-1.5 bg-emerald-400 mr-2"></span>
                   Identifier-Heavy (Exact Error / Hex / UUID)
                 </td>
-                <td className="px-4 py-3 text-slate-400">{(baseline.identifier_heavy.precision_at_1 * 100).toFixed(1)}%</td>
+                <td className="px-4 py-3 text-neutral-400">{(baseline.identifier_heavy.precision_at_1 * 100).toFixed(1)}%</td>
                 <td className="px-4 py-3 font-bold text-emerald-400">{(adaptive.identifier_heavy.precision_at_1 * 100).toFixed(1)}%</td>
-                <td className="px-4 py-3 text-slate-400">{baseline.identifier_heavy.mrr_at_3.toFixed(4)}</td>
-                <td className="px-4 py-3 font-bold text-cyan-400">{adaptive.identifier_heavy.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 text-neutral-400">{baseline.identifier_heavy.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 font-bold text-white">{adaptive.identifier_heavy.mrr_at_3.toFixed(4)}</td>
                 <td className="px-4 py-3">{adaptive.identifier_heavy.p95_latency_ms.toFixed(1)} ms</td>
               </tr>
-              <tr className="hover:bg-slate-800/30 transition-colors">
-                <td className="px-4 py-3 font-sans font-medium text-slate-200">
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-indigo-400 mr-2"></span>
+              <tr className="hover:bg-white/5 transition-colors">
+                <td className="px-4 py-3 font-semibold text-white">
+                  <span className="inline-block w-1.5 h-1.5 bg-white mr-2"></span>
                   Conceptual (Semantic Natural Language)
                 </td>
-                <td className="px-4 py-3 text-slate-400">{(baseline.conceptual.precision_at_1 * 100).toFixed(1)}%</td>
+                <td className="px-4 py-3 text-neutral-400">{(baseline.conceptual.precision_at_1 * 100).toFixed(1)}%</td>
                 <td className="px-4 py-3 font-bold text-emerald-400">{(adaptive.conceptual.precision_at_1 * 100).toFixed(1)}%</td>
-                <td className="px-4 py-3 text-slate-400">{baseline.conceptual.mrr_at_3.toFixed(4)}</td>
-                <td className="px-4 py-3 font-bold text-cyan-400">{adaptive.conceptual.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 text-neutral-400">{baseline.conceptual.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 font-bold text-white">{adaptive.conceptual.mrr_at_3.toFixed(4)}</td>
                 <td className="px-4 py-3">{adaptive.conceptual.p95_latency_ms.toFixed(1)} ms</td>
               </tr>
-              <tr className="bg-slate-900/60 font-semibold text-white">
-                <td className="px-4 py-3 font-sans">
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-white mr-2"></span>
+              <tr className="bg-white/5 font-bold text-white">
+                <td className="px-4 py-3">
+                  <span className="inline-block w-1.5 h-1.5 bg-white mr-2"></span>
                   OVERALL (Macro Evaluation)
                 </td>
-                <td className="px-4 py-3 text-slate-400">{(baseline.overall.precision_at_1 * 100).toFixed(1)}%</td>
+                <td className="px-4 py-3 text-neutral-400">{(baseline.overall.precision_at_1 * 100).toFixed(1)}%</td>
                 <td className="px-4 py-3 font-bold text-emerald-400">{(adaptive.overall.precision_at_1 * 100).toFixed(1)}%</td>
-                <td className="px-4 py-3 text-slate-400">{baseline.overall.mrr_at_3.toFixed(4)}</td>
-                <td className="px-4 py-3 font-bold text-cyan-400">{adaptive.overall.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 text-neutral-400">{baseline.overall.mrr_at_3.toFixed(4)}</td>
+                <td className="px-4 py-3 font-bold text-white">{adaptive.overall.mrr_at_3.toFixed(4)}</td>
                 <td className="px-4 py-3">{adaptive.overall.p95_latency_ms.toFixed(1)} ms</td>
               </tr>
             </tbody>

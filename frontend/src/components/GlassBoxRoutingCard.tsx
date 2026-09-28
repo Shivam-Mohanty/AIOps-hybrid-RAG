@@ -9,7 +9,7 @@ import {
   Check,
   Zap,
   Layers,
-  Sparkles,
+  Cpu,
 } from "lucide-react";
 import { RoutingInfo } from "@/lib/api";
 
@@ -39,71 +39,74 @@ export const GlassBoxRoutingCard: React.FC<GlassBoxRoutingCardProps> = ({
   };
 
   return (
-    <div className="w-full rounded-2xl border border-slate-800 bg-[#111827]/90 p-5 shadow-xl backdrop-blur-md transition-all">
+    <div className="w-full border border-white/20 bg-black/80 p-5 backdrop-blur-md font-mono relative">
+      {/* Corner bracket accents */}
+      <div className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-white/40" />
+      <div className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-white/40" />
+      <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-white/40" />
+      <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-white/40" />
+
       {/* Card Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 text-cyan-400">
-            <Compass className="h-5 w-5" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center border border-white/30 bg-white/5 text-white">
+            <Compass className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              Glass-Box Routing Decision
-              <span className="text-[11px] font-normal text-slate-400">
-                (Adaptive Query Classifier)
-              </span>
+            <h2 className="text-sm font-bold text-white tracking-wider flex items-center gap-2">
+              <span>◆ ROUTING.DECISION // GLASS-BOX ENGINE</span>
             </h2>
-            <p className="text-xs text-slate-400">
-              Real-time dynamic weight synthesis calculated from query inspection
+            <p className="text-[11px] text-neutral-400 tracking-wide mt-0.5">
+              Dynamic weight synthesis computed from AST / regex signature analysis
             </p>
           </div>
         </div>
 
-        {/* Classification Pill */}
+        {/* Classification Badge */}
         <div className="flex items-center gap-2">
           <div
-            className={`flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${
+            className={`flex items-center gap-2 border px-3 py-1 text-xs font-bold tracking-widest uppercase ${
               isIdentifier
-                ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 shadow-lg shadow-emerald-500/10"
-                : "border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 shadow-lg shadow-indigo-500/10"
+                ? "border-emerald-500/50 bg-emerald-950/30 text-emerald-400"
+                : "border-white/40 bg-white/10 text-white"
             }`}
           >
             <span
-              className={`h-2 w-2 rounded-full ${
-                isIdentifier ? "bg-emerald-400 animate-ping" : "bg-indigo-400 animate-pulse"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isIdentifier ? "bg-emerald-400 animate-ping" : "bg-white animate-pulse"
               }`}
             />
-            <span>{routing.query_type.replace("_", " ")}</span>
+            <span>[{routing.query_type.replace("_", " ")}]</span>
           </div>
         </div>
       </div>
 
-      {/* Grid of details */}
+      {/* Grid details */}
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left Column: Dual Weight Gauge (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-800/80 bg-slate-900/60 p-4">
+        <div className="lg:col-span-7 flex flex-col justify-between border border-white/15 bg-black/90 p-4">
           <div>
-            <div className="flex items-center justify-between text-xs mb-2">
-              <span className="font-semibold text-slate-300 flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5 text-cyan-400" />
-                Dynamic Fusion Weight Allocation
+            <div className="flex items-center justify-between text-xs mb-2.5">
+              <span className="font-semibold text-white/90 flex items-center gap-2 tracking-wider">
+                <Layers className="h-3.5 w-3.5 text-white/70" />
+                FUSION WEIGHT ALLOCATION
               </span>
-              <span className="text-slate-400 font-mono text-[11px]">
-                w_lexical: <strong className="text-emerald-400">{routing.w_lexical.toFixed(2)}</strong> | w_dense: <strong className="text-indigo-400">{routing.w_dense.toFixed(2)}</strong>
+              <span className="text-neutral-400 text-[11px]">
+                W_LEXICAL: <strong className="text-emerald-400">{routing.w_lexical.toFixed(2)}</strong> | W_DENSE: <strong className="text-white">{routing.w_dense.toFixed(2)}</strong>
               </span>
             </div>
 
             {/* Split Progress Meter Bar */}
-            <div className="h-5 w-full overflow-hidden rounded-lg bg-slate-800/80 p-0.5 flex border border-slate-700/60 shadow-inner">
+            <div className="h-6 w-full border border-white/20 bg-neutral-950 p-0.5 flex">
               <div
                 style={{ width: `${wLexPct}%` }}
-                className="flex items-center justify-center rounded-l-md bg-gradient-to-r from-emerald-600 to-teal-500 text-[11px] font-bold text-slate-950 transition-all duration-700 ease-out shadow-sm"
+                className="flex items-center justify-center bg-emerald-500 text-[10px] font-bold text-black transition-all duration-700 ease-out tracking-wider"
               >
                 {wLexPct >= 15 && `BM25 ${wLexPct}%`}
               </div>
               <div
                 style={{ width: `${wDensePct}%` }}
-                className="flex items-center justify-center rounded-r-md bg-gradient-to-r from-indigo-500 to-cyan-500 text-[11px] font-bold text-white transition-all duration-700 ease-out shadow-sm"
+                className="flex items-center justify-center bg-white text-[10px] font-bold text-black transition-all duration-700 ease-out tracking-wider"
               >
                 {wDensePct >= 15 && `FAISS ${wDensePct}%`}
               </div>
@@ -113,19 +116,19 @@ export const GlassBoxRoutingCard: React.FC<GlassBoxRoutingCardProps> = ({
             <div className="mt-2.5 flex items-center justify-between text-[11px]">
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <FileCode2 className="h-3.5 w-3.5" />
-                <span className="font-medium">BM25 Exact Lexical ({wLexPct}%)</span>
+                <span>BM25 EXACT LEXICAL ({wLexPct}%)</span>
               </div>
-              <div className="flex items-center gap-1.5 text-indigo-400">
+              <div className="flex items-center gap-1.5 text-white/80">
                 <Database className="h-3.5 w-3.5" />
-                <span className="font-medium">FAISS Dense Semantic ({wDensePct}%)</span>
+                <span>FAISS DENSE SEMANTIC ({wDensePct}%)</span>
               </div>
             </div>
           </div>
 
           {/* Extracted Identifiers */}
-          <div className="mt-4 pt-3 border-t border-slate-800/70">
-            <span className="text-[11px] font-medium text-slate-400 block mb-1.5">
-              Extracted Regex Entities & Error Tokens:
+          <div className="mt-4 pt-3 border-t border-white/10">
+            <span className="text-[11px] text-neutral-400 block mb-2 tracking-wider">
+              ◆ EXTRACTED REGEX ENTITIES & TOKENS:
             </span>
             {routing.extracted_identifiers && routing.extracted_identifiers.length > 0 ? (
               <div className="flex flex-wrap gap-2">
@@ -133,7 +136,7 @@ export const GlassBoxRoutingCard: React.FC<GlassBoxRoutingCardProps> = ({
                   <button
                     key={ident}
                     onClick={() => handleCopy(ident)}
-                    className="group flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20"
+                    className="group flex items-center gap-1.5 border border-emerald-500/40 bg-emerald-950/20 px-2.5 py-1 text-xs text-emerald-300 hover:border-emerald-400 hover:bg-emerald-900/30 transition-colors cursor-pointer"
                     title="Click to copy identifier"
                   >
                     <span>{ident}</span>
@@ -146,8 +149,8 @@ export const GlassBoxRoutingCard: React.FC<GlassBoxRoutingCardProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-xs italic text-slate-500">
-                No exact hexadecimal, error codes, or UUID patterns detected — query evaluated conceptually.
+              <p className="text-xs italic text-neutral-500">
+                No regex tokens or hex signatures found — evaluated via semantic vector space.
               </p>
             )}
           </div>
@@ -156,48 +159,48 @@ export const GlassBoxRoutingCard: React.FC<GlassBoxRoutingCardProps> = ({
         {/* Right Column: Execution Metrics & Provider (5 cols) */}
         <div className="lg:col-span-5 grid grid-cols-2 gap-3">
           {/* Latency Box */}
-          <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
-            <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">E2E Latency</span>
-              <Zap className="h-3.5 w-3.5 text-amber-400" />
+          <div className="border border-white/15 bg-black/90 p-3.5">
+            <div className="flex items-center justify-between text-neutral-400 mb-1">
+              <span className="text-xs tracking-wider">E2E LATENCY</span>
+              <Zap className="h-3.5 w-3.5 text-white/70" />
             </div>
-            <div className="text-lg font-bold font-mono text-white">
-              {latencyMs} <span className="text-xs font-normal text-slate-400">ms</span>
+            <div className="text-xl font-bold text-white">
+              {latencyMs} <span className="text-xs font-normal text-neutral-400">ms</span>
             </div>
-            <span className="text-[10px] text-slate-500">
-              Warmup-adjusted pipeline latency
+            <span className="text-[10px] text-neutral-500 tracking-wider">
+              WARMUP-ADJUSTED
             </span>
           </div>
 
           {/* Fused Candidates */}
-          <div className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
-            <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="text-xs font-medium">Fused Candidates</span>
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+          <div className="border border-white/15 bg-black/90 p-3.5">
+            <div className="flex items-center justify-between text-neutral-400 mb-1">
+              <span className="text-xs tracking-wider">FUSED POOL</span>
+              <Cpu className="h-3.5 w-3.5 text-white/70" />
             </div>
-            <div className="text-lg font-bold font-mono text-cyan-300">
-              {fusedCount} <span className="text-xs font-normal text-slate-400">chunks</span>
+            <div className="text-xl font-bold text-white">
+              {fusedCount} <span className="text-xs font-normal text-neutral-400">chunks</span>
             </div>
-            <span className="text-[10px] text-slate-500">
-              Ranked via Min-Max Fusion
+            <span className="text-[10px] text-neutral-500 tracking-wider">
+              MIN-MAX SCORE FUSION
             </span>
           </div>
 
           {/* Provider Box (spanning full width) */}
-          <div className="col-span-2 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3.5">
+          <div className="col-span-2 border border-white/15 bg-black/90 p-3.5">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-medium text-slate-400">
-                Inference LLM Engine
+              <span className="text-xs text-neutral-400 tracking-wider">
+                SYNTHESIS INFERENCE ENGINE
               </span>
-              <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-semibold text-indigo-300 uppercase tracking-wide">
-                Grounded
+              <span className="border border-white/20 bg-white/5 px-1.5 py-0.5 text-[9px] text-white/80 uppercase tracking-widest">
+                VERIFIED
               </span>
             </div>
-            <div className="text-sm font-semibold font-mono text-indigo-200 truncate">
+            <div className="text-sm font-semibold text-white truncate">
               {provider}
             </div>
-            <p className="text-[10px] text-slate-500 mt-0.5">
-              Strictly grounded on Cross-Encoder reranked evidence
+            <p className="text-[10px] text-neutral-500 mt-0.5 tracking-wider">
+              STRICTLY GROUNDED ON TOP CROSS-ENCODER PASSAGES
             </p>
           </div>
         </div>
