@@ -116,13 +116,20 @@ desktop.ini
 .ipynb_checkpoints
 */.ipynb_checkpoints/*
 
-ponytail/
-
 # Node.js & Next.js
 node_modules/
 .next/
 out/
 
-#documentation
-docs/
+# Private knowledge graphs, agent configurations, and tools
+graphify-out/
+.graphify*/
+ponytail/
+.agents/
+
+# Ignore all markdown files except docs/ and root README.md
+*.md
+!/README.md
+!docs/
+!docs/**
 
