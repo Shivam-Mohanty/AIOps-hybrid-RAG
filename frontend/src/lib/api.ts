@@ -59,8 +59,7 @@ export interface BenchmarkSummaryData {
   };
 }
 
-export const DEFAULT_API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+export const DEFAULT_API_BASE_URL = "/backend";
 
 export async function checkBackendHealth(
   baseUrl = DEFAULT_API_BASE_URL
@@ -69,7 +68,8 @@ export async function checkBackendHealth(
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    const res = await fetch(`${baseUrl}/health`, {
+    const cleanBase = baseUrl.replace(/\/+$/, "");
+    const res = await fetch(`${cleanBase}/health`, {
       method: "GET",
       headers: { Accept: "application/json" },
       signal: controller.signal,
@@ -101,7 +101,7 @@ export async function runQuery(
     baseUrl?: string;
   }
 ): Promise<QueryResponse> {
-  const baseUrl = options?.baseUrl || DEFAULT_API_BASE_URL;
+  const baseUrl = (options?.baseUrl || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
   const top_k_fusion = options?.topKFusion ?? 15;
   const top_k_rerank = options?.topKRerank ?? 5;
 
