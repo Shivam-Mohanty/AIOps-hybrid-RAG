@@ -1,17 +1,21 @@
+import os
 from typing import List, Tuple, Dict, Any
-from sentence_transformers import CrossEncoder
 
 class CrossEncoderReranker:
     """
-    Reranks initial fused candidate log chunks using a Cross-Encoder model.
+    Reranks initial fused candidate log chunks using a Cross-Encoder model,
+    or passes through adaptive fusion scores when RERANKER_MODE=passthrough
+    (for low-memory cloud deployments without PyTorch).
     """
     def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"):
         self.model_name = model_name
+        self.mode = os.getenv("RERANKER_MODE", "local").lower()
         self._model = None
 
     @property
-    def model(self) -> CrossEncoder:
+    def model(self) -> Any:
         if self._model is None:
+            from sentence_transformers import CrossEncoder
             self._model = CrossEncoder(self.model_name)
         return self._model
 
@@ -34,6 +38,9 @@ class CrossEncoderReranker:
         """
         if not candidates:
             return []
+
+        if self.mode == "passthrough":
+            return sorted(candidates, key=lambda x: x[1], reverse=True)[:top_k]
 
         pairs = [[query, c[0]["text"]] for c in candidates]
         scores = self.model.predict(pairs)
