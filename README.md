@@ -1,3 +1,12 @@
+---
+title: AIOps Adaptive RAG
+emoji: 🔍
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 #  Adaptive Query-Type Routing in Hybrid RAG for AIOps
 
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
