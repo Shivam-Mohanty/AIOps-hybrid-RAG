@@ -10,15 +10,17 @@ class DiagnosticGenerator:
     3. Structured Fallback Engine (for test environment / offline operation)
     """
     def __init__(
-        self, 
-        ollama_url: str = "http://localhost:11434/api/generate",
+        self,
+        ollama_url: Optional[str] = None,
         ollama_model: str = "qwen2.5:3b",
-        gemini_model: str = "gemini-1.5-flash"
+        llm_model: Optional[str] = None,
+        llm_base_url: Optional[str] = None,
     ):
-        self.ollama_url = ollama_url
+        self.ollama_url = ollama_url or os.getenv("OLLAMA_URL")
         self.ollama_model = ollama_model
-        self.gemini_model = gemini_model
-        self.gemini_api_key = os.getenv("GEMINI_API_KEY")
+        self.llm_api_key = os.getenv("LLM_API_KEY")
+        self.llm_base_url = (llm_base_url or os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
+        self.llm_model = llm_model or os.getenv("LLM_MODEL") or "moonshotai/kimi-k2-instruct"
 
     def _build_prompt(self, query: str, chunks: List[Dict[str, Any]], query_type: str) -> str:
         context_str = "\n---\n".join(
@@ -44,6 +46,8 @@ Format your output into 3 distinct sections:
         return prompt
 
     def _try_ollama(self, prompt: str) -> Optional[str]:
+        if not self.ollama_url:
+            return None
         try:
             payload = {
                 "model": self.ollama_model,
@@ -58,23 +62,24 @@ Format your output into 3 distinct sections:
             pass
         return None
 
-    def _try_gemini(self, prompt: str) -> Optional[str]:
-        if not self.gemini_api_key:
+    def _try_openai_compat(self, prompt: str) -> Optional[str]:
+        if not self.llm_api_key:
             return None
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.gemini_model}:generateContent?key={self.gemini_api_key}"
-            headers = {"Content-Type": "application/json"}
-            payload = {
-                "contents": [{"parts": [{"text": prompt}]}]
+            url = f"{self.llm_base_url}/chat/completions"
+            headers = {
+                "Authorization": f"Bearer {self.llm_api_key}",
+                "Content-Type": "application/json",
             }
-            res = requests.post(url, headers=headers, json=payload, timeout=10)
+            payload = {
+                "model": self.llm_model,
+                "messages": [{"role": "user", "content": prompt}],
+            }
+            res = requests.post(url, headers=headers, json=payload, timeout=25)
             if res.status_code == 200:
-                data = res.json()
-                candidates = data.get("candidates", [])
-                if candidates:
-                    parts = candidates[0].get("content", {}).get("parts", [])
-                    if parts:
-                        return parts[0].get("text")
+                choices = res.json().get("choices", [])
+                if choices:
+                    return choices[0].get("message", {}).get("content")
         except Exception:
             pass
         return None
@@ -101,21 +106,21 @@ Extracted error codes / identifiers: {codes_str}.
     def generate(self, query: str, chunks: List[Dict[str, Any]], query_type: str = "UNKNOWN") -> Dict[str, Any]:
         prompt = self._build_prompt(query, chunks, query_type)
         
+        # 2. Try OpenAI-compatible API (Groq / OpenRouter / Kimi)
+        llm_resp = self._try_openai_compat(prompt)
+        if llm_resp:
+            return {
+                "answer": llm_resp,
+                "provider": self.llm_model,
+                "context_chunks_count": len(chunks)
+            }
+        
         # 1. Try Ollama
         ollama_resp = self._try_ollama(prompt)
         if ollama_resp:
             return {
                 "answer": ollama_resp,
                 "provider": "ollama",
-                "context_chunks_count": len(chunks)
-            }
-            
-        # 2. Try Gemini API
-        gemini_resp = self._try_gemini(prompt)
-        if gemini_resp:
-            return {
-                "answer": gemini_resp,
-                "provider": "gemini",
                 "context_chunks_count": len(chunks)
             }
             

@@ -1,0 +1,43 @@
+2026-08-12 09:58:01.102 INFO [k8s-scheduler] Pod payment-api-7f9b8c-x4k2p scheduled on node worker-prod-03 in namespace prod
+2026-08-12 09:58:14.450 INFO [kubelet] Container payment-api started (limits: memory=512Mi, cpu=500m)
+2026-08-12 09:59:02.811 WARN [kubelet] Pod payment-api-7f9b8c-x4k2p memory usage reached 489Mi / 512Mi (95.5%) in namespace prod
+2026-08-12 09:59:18.004 ERROR [kubelet] ERR_K8S_503 Service unavailable: upstream pod payment-api-7f9b8c-x4k2p failing readiness probe
+2026-08-12 09:59:19.120 FATAL [kernel] Memory cgroup out of memory: Kill process 18422 (uvicorn) score 988 or sacrifice child - OOMKilled (exit code 137)
+2026-08-12 09:59:19.245 ERROR [k8s-controller] Pod payment-api-7f9b8c-x4k2p in namespace prod terminated with reason OOMKilled exit code 137 (ERR_K8S_503)
+2026-08-12 09:59:22.510 WARN [k8s-controller] Back-off restarting failed container payment-api in pod payment-api-7f9b8c-x4k2p (CrashLoopBackOff)
+2026-08-12 09:59:35.019 INFO [k8s-hpa] HorizontalPodAutoscaler scaling payment-api replicas from 2 to 4 after ERR_K8S_503 burst
+2026-08-12 10:01:04.312 INFO [auth-service] Initializing PostgreSQL connection pool (max_connections=20, idle_timeout=30s)
+2026-08-12 10:01:45.678 WARN [auth-service] Connection pool utilization at 18/20 active connections; wait queue depth=14
+2026-08-12 10:02:01.903 ERROR [auth-service] Database connection timeout 0x80004005 acquiring connection from auth service connection pool after 5000ms
+2026-08-12 10:02:02.115 ERROR [auth-service] SQLSTATE 08006 error 0x80004005: pg-primary-01.prod.internal:5432 failed to respond within handshake timeout
+2026-08-12 10:02:04.442 ERROR [auth-service] Token validation failed for req-7b4d2e90-8c1a-4f3b-9a21-5e6c8d1f0a34 due to DB pool exhaustion (0x80004005)
+2026-08-12 10:02:10.008 WARN [pg-bouncer] Client connection pool saturated on auth_db; 42 clients waiting for free server slot
+2026-08-12 10:02:18.771 ERROR [auth-service] Circuit breaker OPEN for auth_db after 10 consecutive 0x80004005 database timeouts
+2026-08-12 10:05:11.204 INFO [metrics-collector] Node worker-prod-02 baseline: cpu_usage=38%, mem_usage=54%, p95_latency=42ms
+2026-08-12 10:06:30.881 WARN [cgroup-monitor] Container analytics-worker experiencing high memory usage (92% of 2Gi limit) and frequent GC pauses
+2026-08-12 10:06:44.519 WARN [cgroup-monitor] CPU throttling detected on analytics-worker: nr_throttled=412, throttled_time=18.4s over 30s window
+2026-08-12 10:06:58.120 ERROR [api-gateway] Severe latency spikes observed on /v1/analytics/aggregate: p95 latency jumped from 45ms to 4820ms
+2026-08-12 10:07:12.390 WARN [k8s-monitor] High memory pressure and CFS CPU quota throttling degrading request throughput on worker-prod-02
+2026-08-12 10:07:25.602 INFO [sre-alert] Alert fired: HighMemoryAndCPUThrottling (service=analytics-worker, severity=critical)
+2026-08-12 10:10:03.118 INFO [order-service] HTTP server listening on :8080 with worker thread pool size=32, accept queue=128
+2026-08-12 10:11:19.440 WARN [order-service] Incoming HTTP request rate surged to 1450 req/s; 31/32 worker threads busy
+2026-08-12 10:11:24.892 ERROR [order-service] Worker thread pool exhaustion: all 32 HTTP worker threads blocked on synchronous downstream inventory call
+2026-08-12 10:11:25.301 ERROR [order-service] Microservice unable to process incoming HTTP requests; accept queue full (128/128), rejecting with HTTP 503
+2026-08-12 10:11:28.774 WARN [ingress-nginx] Upstream order-service returning 503 Service Unavailable and connection resets due to exhausted worker threads
+2026-08-12 10:11:40.012 ERROR [order-service] POD_TIMEOUT during graceful termination: 32 in-flight HTTP requests did not drain within 30s
+2026-08-12 10:14:00.215 INFO [nova.osapi_compute.wsgi.server] [req-5a2050e7-b381-4ae9-92d2-8b08e9f9f4c0] 10.11.10.1 "GET /v2/servers/detail HTTP/1.1" status: 200 time: 0.191s
+2026-08-12 10:14:02.007 INFO [nova.virt.libvirt.driver] [req-e285b551-587f-4c1d-8eba-dceb2673637f] [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Creating image snapshot
+2026-08-12 10:14:05.166 INFO [nova.compute.manager] [instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)
+2026-08-12 10:14:09.660 WARN [nova.compute.manager] [req-addc1839-2ed5-4778-b57e-5854eb7b8b09] While synchronizing instance power states, found 1 instances in DB and 0 on hypervisor
+2026-08-12 10:14:15.412 ERROR [nova.compute.manager] [req-9c12a8f4-4d2e-4a91-b103-77a9e123c456] [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance failed to spawn: DiskSpaceExhausted
+2026-08-12 10:14:22.889 INFO [nova.scheduler.host_manager] Host compute-04 free_ram_mb=8192, free_disk_gb=42, running_vms=12
+2026-08-12 10:15:01.005 INFO [redis-cluster] Sentinel health check passed for master redis-prod-01 (latency=1.2ms)
+2026-08-12 10:15:30.440 WARN [redis-cluster] Evicting keys under allkeys-lru policy; used_memory=3.89G / maxmemory=4.00G
+2026-08-12 10:16:05.910 ERROR [billing-worker] ERR_REDIS_OOM command SET rejected: OOM command not allowed when used memory > maxmemory
+2026-08-12 10:16:12.118 INFO [billing-worker] Retrying job_id=9f8e7d6c-5b4a-4321-8765-abcdef123456 with exponential backoff (attempt 2/5)
+2026-08-12 10:17:00.500 INFO [tls-cert-manager] Certificate *.prod.aiops.internal valid for 48 days; next renewal check in 24h
+2026-08-12 10:17:42.331 WARN [dns-coredns] Upstream DNS lookup timeout for external-webhook.partner.io after 2000ms (SERVFAIL)
+2026-08-12 10:18:10.802 INFO [kafka-consumer] Consumer group incident-enricher rebalanced: assigned 6 partitions on topic raw-system-logs
+2026-08-12 10:18:45.119 WARN [kafka-consumer] Consumer lag exceeded threshold on partition 3 (lag=14200 messages, rate=310 msg/s)
+2026-08-12 10:19:02.660 INFO [health-check] Cluster summary: 3/4 nodes healthy, 1 degraded (worker-prod-02), active_alerts=3
+

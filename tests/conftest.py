@@ -4,7 +4,7 @@ import tempfile
 
 @pytest.fixture(autouse=True)
 def mock_env_vars(monkeypatch):
-    monkeypatch.setenv("GEMINI_API_KEY", "dummy_test_key_123")
+    monkeypatch.setenv("LLM_API_KEY", "dummy_test_key_123")
 
 @pytest.fixture(scope="session")
 def temp_env():

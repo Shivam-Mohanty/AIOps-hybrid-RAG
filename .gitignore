@@ -76,6 +76,7 @@ cache/
 
 # Generated logs & Processed data
 *.log
+!data/raw/demo_logs.log
 logs/
 *.tar.gz
 *.tgz

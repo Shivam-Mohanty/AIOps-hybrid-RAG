@@ -9,6 +9,7 @@ import { DiagnosticReportCard } from "@/components/DiagnosticReportCard";
 import { LogEvidenceInspector } from "@/components/LogEvidenceInspector";
 import { BenchmarkDashboard } from "@/components/BenchmarkDashboard";
 import {
+  DEFAULT_API_BASE_URL,
   QueryResponse,
   HealthResponse,
   checkBackendHealth,
@@ -29,7 +30,7 @@ export default function DashboardPage() {
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [topKFusion, setTopKFusion] = useState(15);
   const [topKRerank, setTopKRerank] = useState(5);
-  const [apiUrl, setApiUrl] = useState("http://localhost:8000");
+  const [apiUrl, setApiUrl] = useState(DEFAULT_API_BASE_URL);
 
   const [isLoading, setIsLoading] = useState(false);
   const [loadingStep, setLoadingStep] = useState<string>("");

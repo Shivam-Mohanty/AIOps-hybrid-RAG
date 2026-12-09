@@ -1,3 +1,4 @@
+import os
 import time
 from typing import List, Dict, Any, Optional
 from contextlib import asynccontextmanager
@@ -59,7 +60,8 @@ async def lifespan(app: FastAPI):
     """
     print("[FastAPI] Initializing AIOps Adaptive RAG Pipeline...")
     if getattr(app.state, "pipeline", None) is None:
-        app.state.pipeline = AIOpsRAGPipeline.build_default()
+        raw_path = os.getenv("RAW_LOG_PATH", "data/raw/sample_logs.log")
+        app.state.pipeline = AIOpsRAGPipeline.build_default(raw_path=raw_path)
     print("[FastAPI] Pipeline initialized and ready.")
     yield
     print("[FastAPI] Shutting down server.")
@@ -72,11 +74,12 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Enable CORS for Streamlit or web clients
+# Enable CORS for web clients (comma-separated ALLOWED_ORIGINS env var, defaults to "*")
+allowed_origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials="*" not in allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
