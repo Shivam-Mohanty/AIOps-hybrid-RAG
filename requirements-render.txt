@@ -2,6 +2,7 @@ fastapi
 uvicorn
 rank-bm25
 faiss-cpu
+fastembed
 numpy
 requests
 

@@ -17,13 +17,28 @@ class DenseRetriever:
         self.provider = os.getenv("EMBEDDING_PROVIDER", "local").lower()
         self.hf_token = os.getenv("HF_TOKEN")
         self.model: Optional[Any] = None
-        if self.provider != "hf_api":
+        if self.provider == "fastembed":
+            os.environ.setdefault("OMP_NUM_THREADS", "1")
+            os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+            from fastembed import TextEmbedding
+            self.model = TextEmbedding(
+                model_name="sentence-transformers/all-MiniLM-L6-v2",
+                threads=1,
+            )
+        elif self.provider != "hf_api":
             from sentence_transformers import SentenceTransformer
             self.model = SentenceTransformer(model_name)
         self.index = faiss.IndexFlatIP(self.dim)
         self.chunks: List[Dict[str, Any]] = []
 
     def _encode(self, texts: List[str]) -> np.ndarray:
+        if self.provider == "fastembed":
+            vectors = list(self.model.embed(texts, batch_size=16))
+            arr = np.asarray(vectors, dtype=np.float32)
+            if arr.ndim == 1:
+                arr = arr.reshape(1, -1)
+            return np.ascontiguousarray(arr, dtype=np.float32)
+
         if self.provider == "hf_api":
             if not self.hf_token:
                 raise RuntimeError("HF_TOKEN is required when EMBEDDING_PROVIDER=hf_api")
